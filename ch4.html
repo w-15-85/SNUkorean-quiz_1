@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 1A - 4과</title>
+<style>
+:root{--green:#58a700;--blue:#2878ce;--bg:#f3f7fb;--ink:#263b50}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,"Noto Sans KR",sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0;border-radius:13px;padding:13px;font-weight:bold}
+button:disabled{opacity:.45;cursor:default}
+.primary{background:var(--green);color:white;box-shadow:0 4px #397500}
+.secondary{background:#e6eef8;color:#28527e}
+.danger{background:#fff0f0;color:#bf3030}
+header{position:sticky;top:0;z-index:10;background:white;border-bottom:2px solid #dce5ef;padding:12px}
+nav,.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+nav{justify-content:space-between}
+main{max-width:850px;margin:auto;padding:20px}
+.card{background:white;border:1px solid #dbe5ef;border-radius:22px;padding:22px;margin:14px 0;box-shadow:0 5px 15px #243d5910}
+.hero{text-align:center;background:linear-gradient(135deg,#dceeff,#eef8e1)}
+h1{font-size:clamp(23px,5vw,34px)}
+h2{font-size:24px}
+small,.muted{color:#64788e}
+.center{text-align:center}
+.status{display:flex;gap:12px;justify-content:space-around;flex-wrap:wrap;font-weight:bold;padding:12px 0}
+.bar{background:#e0e7ef;height:13px;border-radius:20px;overflow:hidden}
+.bar div{background:linear-gradient(90deg,#75c52a,#48a200);height:100%;transition:width .2s}
+.map{display:grid;gap:16px}
+.mission{display:flex;align-items:center;gap:15px;text-align:left;background:white;border:2px solid #dce5ef;width:100%;padding:18px;color:var(--ink)}
+.mission.done{border-color:#74b94c;background:#f3fbe9}
+.mission-icon{font-size:30px;background:#e8f2fd;border-radius:18px;padding:14px}
+.instruction{padding:13px;background:#eaf5e5;border-left:5px solid #75ad47;border-radius:10px;line-height:1.7;margin:15px 0}
+.translation{display:block;font-size:15px;color:#486345}
+.stem{font-size:clamp(20px,4vw,27px);line-height:1.8;white-space:pre-line;margin:20px 0}
+.options{display:grid;gap:12px}
+.option,.tile{background:white;color:var(--ink);border:2px solid #d4dfec;box-shadow:0 3px #d4dfec}
+.option{text-align:left;min-height:52px}
+.option.selected{background:#e6f2ff;border-color:#3188df;color:#1767b4}
+input[type=text],textarea{width:100%;padding:15px;border:2px solid #ccd9e7;border-radius:12px;outline:none}
+input:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:130px}
+.tiles{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+.answer-area{min-height:70px;padding:10px;border:2px dashed #aebed0;border-radius:12px;display:flex;gap:8px;flex-wrap:wrap}
+.feedback{padding:16px;border-radius:14px;line-height:1.7;margin:15px 0;white-space:pre-line}
+.good{background:#e6f6d7;color:#397900}
+.bad{background:#ffeded;color:#b32e2e}
+.actions{display:flex;gap:10px;margin-top:20px}
+.actions button{flex:1}
+svg.scene{width:100%;max-height:260px;border-radius:16px;background:#edf5fd}
+.chat{background:#e6edf5;padding:17px;border-radius:16px}
+.bubble{background:white;border-radius:12px;padding:12px;margin:9px 0;width:fit-content;max-width:92%}
+.bubble.me{margin-left:auto;background:#fff1a4}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:10px 5px;border-bottom:1px solid #dce5ed;text-align:center}
+th{background:#edf3f9}
+.report-answer{white-space:pre-wrap;background:#f4f7fa;padding:15px;border-radius:12px;overflow-wrap:anywhere}
+a{color:#286db5;text-decoration:none}
+@media(max-width:550px){main{padding:10px}.card{padding:16px}table{font-size:11px}th,td{padding:7px 3px}}
+@media print{header,.no-print{display:none}body{background:white}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="index.html">⌂ HOME</a>
+<strong>LESSON 4</strong>
+<select id="language" onchange="changeLanguage(this.value)">
+<option value="vi">Tiếng Việt</option>
+<option value="ko">한국어</option>
+<option value="en">English</option>
+<option value="mn">Монгол</option>
+<option value="zh">中文</option>
+</select>
+</nav>
+<div class="status">
+<span id="xp">⚡ 0 XP</span>
+<span id="combo">🔥 0</span>
+<span id="timer">⏱ 00:00</span>
+<span id="stars">⭐ 0</span>
+</div>
+<div class="bar"><div id="overall" style="width:0%"></div></div>
+</header>
+<main id="app"></main>
+
+<script>
+"use strict";
+
+const KEY="snu1a-ch4-quest-v1";
+const TITLE="4과 어디에 있어요?";
+const LANGS=["ko","en","vi","mn","zh"];
+
+const L={
+choose:["알맞은 답을 고르세요.","Choose the correct answer.","Chọn đáp án đúng.","Зөв хариултыг сонгоно уу.","请选择正确答案。"],
+picture:["그림을 보고 알맞은 답을 고르세요.","Look at the picture and choose the correct answer.","Nhìn hình và chọn đáp án đúng.","Зургийг хараад зөв хариултыг сонгоно уу.","请看图选择正确答案。"],
+location:["그림을 보고 위치를 나타내는 단어만 쓰세요.","Look at the picture and write only the location word.","Nhìn hình và chỉ viết từ chỉ vị trí.","Зургийг хараад зөвхөн байрлал заасан үгийг бичнэ үү.","请看图，只填写表示位置的词。"],
+particle:["빈칸에 알맞은 조사만 쓰세요.","Write only the correct particle.","Chỉ viết trợ từ thích hợp vào chỗ trống.","Хоосон зайд зөвхөн тохирох нөхцөлийг бичнэ үү.","请只填写合适的助词。"],
+fix:["틀린 조사만 고쳐 쓰세요.","Correct and write only the incorrect particle.","Chỉ sửa và viết lại trợ từ sai.","Зөвхөн буруу нөхцөлийг засаж бичнэ үү.","请只改写错误的助词。"],
+word:["빈칸에 알맞은 단어만 쓰세요.","Write only the missing word.","Chỉ viết từ thích hợp vào chỗ trống.","Зөвхөн тохирох үгийг бичнэ үү.","请只填写合适的单词。"],
+comma:["①과 ②의 답을 순서대로 쓰고 쉼표(,)로 구분하세요.","Write answers ① and ② in order, separated by a comma (,).","Viết đáp án ① và ② theo thứ tự, ngăn cách bằng dấu phẩy (,).","①, ②-ын хариуг дарааллаар бичиж таслалаар тусгаарлана уу.","请按顺序填写①和②的答案，并用逗号分隔。"],
+sentence:["주어진 정보를 이용하여 문장 전체를 쓰세요.","Use the given information to write a complete sentence.","Dùng thông tin đã cho để viết một câu hoàn chỉnh.","Өгсөн мэдээллийг ашиглан бүтэн өгүүлбэр бичнэ үү.","请根据所给信息写出完整句子。"],
+tiles:["필요한 블록만 골라 문장을 만드세요.","Select only the necessary blocks to make a sentence.","Chỉ chọn các khối cần thiết để tạo thành câu.","Зөвхөн шаардлагатай хэсгийг сонгож өгүүлбэр бүтээнэ үү.","请选择需要的词块组成句子。"],
+listen:["대화를 듣고 질문에 답하세요.","Listen to the dialogue and answer the question.","Nghe hội thoại và trả lời câu hỏi.","Харилцан яриаг сонсоод асуултад хариулна уу.","请听对话并回答问题。"],
+read:["글을 읽고 질문에 답하세요.","Read the passage and answer the question.","Đọc đoạn văn và trả lời câu hỏi.","Эхийг уншаад асуултад хариулна уу.","请阅读短文并回答问题。"],
+chat:["대화의 빈칸에 알맞은 답을 고르세요.","Choose the correct reply in the dialogue.","Chọn câu trả lời thích hợp trong hội thoại.","Харилцан ярианд тохирох хариуг сонгоно уу.","请选择合适的对话回答。"],
+chatwrite:["주어진 정보를 이용하여 대답 전체를 쓰세요.","Use the given information to write a complete reply.","Dùng thông tin đã cho để viết câu trả lời hoàn chỉnh.","Өгсөн мэдээллийг ашиглан бүтэн хариулт бичнэ үү.","请根据所给信息写出完整回答。"],
+place:["문장을 읽고 물건을 놓을 위치를 선택하세요.","Read the sentence and select the position for the object.","Đọc câu và chọn vị trí đặt đồ vật.","Өгүүлбэрийг уншаад эд зүйлийн байрлалыг сонгоно уу.","请阅读句子并选择物品的位置。"],
+free:["그림을 보고 위치 표현을 사용하여 세 문장 이상 쓰세요.","Look at the picture and write at least three sentences using location expressions.","Nhìn hình và viết ít nhất ba câu có sử dụng từ chỉ vị trí.","Зургийг хараад байрлалын үг ашиглан гурваас доошгүй өгүүлбэр бичнэ үү.","请看图，使用位置表达写至少三个句子。"],
+check:["정답 확인","Check","Kiểm tra","Шалгах","确认答案"],
+next:["다음","Next","Tiếp theo","Дараах","下一题"],
+map:["미션 목록","Missions","Danh sách nhiệm vụ","Даалгаврын жагсаалт","任务列表"],
+retry:["오답 복습","Review mistakes","Ôn lại câu sai","Алдаагаа давтах","错题复习"],
+correct:["잘했어요!","Well done!","Làm tốt lắm!","Маш сайн!","答对了！"],
+wrong:["다시 확인해 보세요.","Check the answer again.","Hãy xem lại đáp án.","Хариугаа дахин шалгана уу.","请再确认答案。"],
+answer:["정답","Answer","Đáp án","Зөв хариулт","正确答案"],
+input:["한국어로 입력하세요.","Type in Korean.","Nhập bằng tiếng Hàn.","Солонгосоор бичнэ үү.","请用韩语输入。"],
+start:["시작하기","Start","Bắt đầu","Эхлэх","开始"],
+locked:["잠겨 있어요","Locked","Đang khóa","Түгжээтэй","未解锁"],
+pass:["미션 통과!","Mission passed!","Đã vượt qua nhiệm vụ!","Даалгаврыг давлаа!","任务通过！"],
+fail:["70% 이상 맞혀야 해요.","You need at least 70%.","Cần đạt ít nhất 70%.","70%-аас доошгүй зөв хариулна уу.","正确率必须达到70%。"],
+report:["최종 결과","Final report","Kết quả cuối cùng","Эцсийн дүн","最终成绩"],
+normal:["듣기","Listen","Nghe","Сонсох","播放"],
+slow:["천천히 듣기","Listen slowly","Nghe chậm","Удаан сонсох","慢速播放"],
+hint:["힌트 보기","Hint","Xem gợi ý","Санамж","提示"],
+hintText:["문장의 의미와 장소의 관계를 확인하세요.","Check the meaning and the relationship with the location.","Xem xét ý nghĩa câu và mối quan hệ với địa điểm.","Өгүүлбэрийн утга ба газрын холбоог анхаарна уу.","请注意句意和地点之间的关系。"],
+freeDone:["답안을 저장했어요. 선생님이 확인합니다.","Saved for teacher review.","Đã lưu bài để giáo viên kiểm tra.","Багш шалгахаар хадгаллаа.","已保存，等待教师检查。"],
+minimum:["세 문장 이상 쓰세요. 각 문장의 끝에 마침표를 쓰세요.","Write at least three sentences ending with periods.","Viết ít nhất ba câu, mỗi câu kết thúc bằng dấu chấm.","Цэгээр төгссөн гурваас доошгүй өгүүлбэр бичнэ үү.","请至少写三个以句号结尾的句子。"],
+reset:["처음부터 다시 시작","Reset all","Làm lại từ đầu","Эхнээс нь дахин эхлэх","重新开始"]
+};
+
+const M=[
+["🧭","위치 어휘 챌린지",8],
+["🗺️","공간 배치 탐험",8],
+["🔍","문법 오류 탐정",8],
+["🧩","문장 구성",8],
+["🎧","듣기 챌린지",8],
+["💬","읽기와 대화",10],
+["🏆","최종 미션",5]
+];
+
+const C=(stem,ans,options,tag,extra={})=>({type:"choice",ins:"choose",stem,ans:[ans],options,tag,...extra});
+const W=(stem,ans,ins,tag,extra={})=>({type:"write",ins,stem,ans:Array.isArray(ans)?ans:[ans],tag,...extra});
+const T=(stem,ans,tiles,tag)=>({type:"tiles",ins:"tiles",stem,ans:Array.isArray(ans)?ans:[ans],tiles,tag});
+const A=(audio,stem,ans,options,tag)=>C(stem,ans,options,tag,{ins:"listen",audio});
+const R=(passage,stem,ans,options,tag)=>C(stem,ans,options,tag,{ins:"read",passage});
+const H=(chat,ans,options,tag)=>C("",ans,options,tag,{ins:"chat",chat});
+const P=(obj,pos,stem)=>W(stem,pos,"location","위치 어휘",{scene:{obj,pos}});
+const G=(obj,pos)=>C(`${obj}이/가 책상 ${pos}에 있어요.`,pos,["위","아래","왼쪽","오른쪽"],"위치 어휘",{type:"place",ins:"place",scene:{obj,pos:null}});
+
+const DATA=[
+// MISSION 1: 위치 어휘 8문항
+[
+P("책","위","책이 어디에 있어요?\n책상 (　　　)에 있어요."),
+P("가방","아래","가방이 어디에 있어요?\n책상 (　　　)에 있어요."),
+P("공책","왼쪽","공책이 어디에 있어요?\n책상 (　　　)에 있어요."),
+P("연필","오른쪽","연필이 어디에 있어요?\n책상 (　　　)에 있어요."),
+C("가방이 상자 안에 있어요. 반대 위치를 고르세요.","밖",["위","밖","앞","옆"],"위치 어휘"),
+C("학교 앞에 있어요. ‘앞’의 반대말을 고르세요.","뒤",["뒤","위","안","사이"],"위치 어휘"),
+W("‘위’의 반대말을 쓰세요.",["아래","밑"],"word","위치 어휘"),
+W("‘왼쪽’의 반대말을 쓰세요.","오른쪽","word","위치 어휘")
+],
+// MISSION 2: 공간 배치 8문항
+[
+G("책","위"),
+G("가방","아래"),
+G("연필","왼쪽"),
+G("공책","오른쪽"),
+C("그림과 같은 문장을 고르세요.","책이 책상 오른쪽에 있어요.",["책이 책상 왼쪽에 있어요.","책이 책상 위에 있어요.","책이 책상 오른쪽에 있어요.","책이 책상 아래에 있어요."],"위치 어휘",{ins:"picture",scene:{obj:"책",pos:"오른쪽"}}),
+C("가방이 어디에 있어요?","책상 왼쪽에 있어요.",["책상 아래에 있어요.","책상 위에 있어요.","책상 오른쪽에 있어요.","책상 왼쪽에 있어요."],"위치 어휘",{ins:"picture",scene:{obj:"가방",pos:"왼쪽"}}),
+W("공책이 어디에 있어요?\n공책이 (　　　　　)에 있어요.","책상 위","word","위치 어휘",{scene:{obj:"공책",pos:"위"}}),
+W("연필이 어디에 있어요?\n연필이 책상 (　　　)에 있어요.",["아래","밑"],"location","위치 어휘",{scene:{obj:"연필",pos:"아래"}})
+],
+// MISSION 3: 문법 오류 탐정 8문항
+[
+W("책이 책상에서 위에 있어요.\n‘책상에서 위’에서 틀린 조사를 뺀 말을 쓰세요.","책상 위","word","N 앞/뒤/옆"),
+W("가방이 교실에서 있어요.","에","fix","N에 있어요"),
+W("저는 학교에서 가요.\n목적지: 학교","에","fix","N에 가요/와요"),
+W("친구가 우리 집에서 와요.\n목적지: 우리 집","에","fix","N에 가요/와요"),
+W("컴퓨터가 도서관(　　　) 있어요.","에","particle","N에 있어요"),
+W("학생이 교실(　　　) 없어요.","에","particle","N에 있어요"),
+C("지도를 가리키며 현재 장소를 소개해요.\n(　　　) 학교예요.","여기가",["여기가","여기에서","여기를","여기에"],"여기가 N이에요"),
+C("가: 여기가 어디예요?\n나: (　　　) 도서관이에요.","여기가",["여기를","여기에서","여기가","여기에"],"여기가 N이에요")
+],
+// MISSION 4: 문장 구성 8문항
+[
+W("가방이 책상 ①(　　　)②(　　) 있어요.",["아래,에","밑,에"],"comma","위치 어휘",{scene:{obj:"가방",pos:"아래"}}),
+W("책이 책상 ①(　　　)②(　　) 있어요.","위,에","comma","위치 어휘",{scene:{obj:"책",pos:"위"}}),
+T("책 / 책상 위 / 존재",["책이 책상 위에 있어요.","책상 위에 책이 있어요."],["책이","책상","위에","있어요.","에서","아래에","가요."],"N에 있어요"),
+T("저 / 도서관 / 목적지",["저는 도서관에 가요.","도서관에 저는 가요.","도서관에 가요."],["저는","도서관에","가요.","도서관에서","있어요."],"N에 가요/와요"),
+T("현재 장소를 소개해요: 식당","여기가 식당이에요.",["여기가","식당이에요.","여기를","식당예요.","여기에서"],"여기가 N이에요"),
+W("가방 / 책상 옆 / 존재",["가방이 책상 옆에 있어요.","가방은 책상 옆에 있어요.","책상 옆에 가방이 있어요."],"sentence","N 앞/뒤/옆"),
+W("목적지: 은행\n이동: 가다",["은행에 가요.","저는 은행에 가요."],"sentence","N에 가요/와요"),
+W("지금 저는 학교에 있어요.\n친구의 목적지: 학교\n친구가 학교(　　　) 와요.","에","particle","N에 가요/와요")
+],
+// MISSION 5: 듣기 8문항
+[
+A("가방이 어디에 있어요? 책상 위에 없어요. 책상 아래에 있어요.","가방이 어디에 있어요?","책상 아래",["책상 위","책상 아래","책상 옆","책상 뒤"],"위치 어휘"),
+A("여기가 은행이에요? 아니요. 여기가 우체국이에요.","여기가 어디예요?","우체국",["은행","우체국","학교","식당"],"여기가 N이에요"),
+A("지금 학교에 가요? 아니요. 도서관에 가요.","어디에 가요?","도서관",["학교","집","도서관","은행"],"N에 가요/와요"),
+A("식당이 은행 앞에 있어요? 아니요. 은행 뒤에 있어요.","식당이 어디에 있어요?","은행 뒤",["은행 앞","은행 옆","은행 뒤","은행 안"],"위치 어휘"),
+A("민수 씨가 교실에 있어요? 아니요. 식당에 있어요.","민수 씨가 어디에 있어요?","식당",["교실","학교","은행","식당"],"N에 있어요"),
+A("여기가 학교예요. 학교 옆에 은행이 있어요.","학교 옆에 무엇이 있어요?","은행",["식당","은행","우체국","병원"],"위치 어휘"),
+A("책이 가방 안에 있어요. 공책은 책상 위에 있어요.","책이 어디에 있어요?","가방 안",["책상 위","가방 안","책상 아래","가방 옆"],"위치 어휘"),
+A("저는 지금 집에 있어요. 친구가 우리 집에 와요.","친구의 목적지가 어디예요?","말하는 사람의 집",["학교","친구의 학교","말하는 사람의 집","식당"],"N에 가요/와요")
+],
+// MISSION 6: 읽기와 대화 10문항
+[
+R("제 방에 책상과 의자가 있어요. 책상 위에 책이 있어요. 가방은 책상 아래에 있어요.","책이 어디에 있어요?","책상 위",["책상 아래","책상 위","의자 위","가방 안"],"위치 어휘"),
+R("학교 앞에 은행이 있어요. 학교 뒤에 식당이 있어요. 저는 식당에 가요.","식당이 어디에 있어요?","학교 뒤",["학교 앞","은행 앞","학교 뒤","은행 안"],"위치 어휘"),
+R("여기가 도서관이에요. 도서관 옆에 교실이 있어요. 민수 씨는 교실에 있어요.","민수 씨가 어디에 있어요?","교실",["도서관","식당
