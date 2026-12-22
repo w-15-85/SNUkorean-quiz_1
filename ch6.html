@@ -1,0 +1,1803 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서울대 한국어 1A - 6과 얼마예요?</title>
+<style>
+:root{
+  --green:#269b72;
+  --dark:#187553;
+  --blue:#3478bc;
+  --bg:#f3f7fa;
+  --ink:#263b50;
+  --line:#dce5ee;
+  --red:#c74444;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,"Noto Sans KR",sans-serif;
+  line-height:1.65;
+}
+button,input,textarea,select{font:inherit}
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:14px;
+  padding:12px 16px;
+  font-weight:700;
+  touch-action:manipulation;
+}
+button:disabled{opacity:.48;cursor:default}
+.primary{
+  background:var(--green);
+  color:white;
+  box-shadow:0 4px var(--dark);
+}
+.secondary{background:#e6eef8;color:#285782}
+.danger{background:#ffeded;color:#ac3434}
+header{
+  position:sticky;
+  top:0;
+  z-index:20;
+  padding:12px 16px;
+  background:white;
+  border-bottom:1px solid var(--line);
+}
+.header-inner{max-width:850px;margin:auto}
+.row{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  flex-wrap:wrap;
+}
+.between{justify-content:space-between}
+main{max-width:850px;margin:auto;padding:16px}
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:22px;
+  padding:22px;
+  margin:14px 0;
+  box-shadow:0 5px 18px #263b500b;
+}
+.hero{
+  text-align:center;
+  background:linear-gradient(135deg,#e4f6ee,#e1edff);
+}
+h1{font-size:clamp(24px,5vw,36px);margin:12px 0}
+h2{font-size:23px;margin:10px 0}
+h3{margin:8px 0}
+.center{text-align:center}
+.muted,small{color:#64798b}
+.bar{
+  height:12px;
+  border-radius:20px;
+  background:#e4eaf0;
+  overflow:hidden;
+}
+.bar>div{
+  height:100%;
+  border-radius:20px;
+  background:var(--green);
+  transition:width .2s;
+}
+.status{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  font-size:14px;
+  font-weight:bold;
+  margin:10px 0;
+}
+.mission{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  width:100%;
+  text-align:left;
+  border:2px solid var(--line);
+  background:white;
+  color:var(--ink);
+  margin:10px 0;
+}
+.mission.done{border-color:var(--green);background:#f2fbf6}
+.mission-icon{font-size:35px}
+.mission-info{flex:1}
+.instruction{
+  background:#eaf2fc;
+  color:#29598a;
+  border-radius:12px;
+  padding:12px 15px;
+  font-size:15px;
+  margin:14px 0;
+}
+.stem{
+  font-size:clamp(20px,4vw,27px);
+  font-weight:700;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere;
+  margin:20px 0;
+}
+.picture{
+  font-size:76px;
+  line-height:1.4;
+  text-align:center;
+  background:#f6fafc;
+  border-radius:18px;
+  padding:18px;
+  margin:15px 0;
+}
+.choices{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.option{
+  min-height:60px;
+  border:2px solid var(--line);
+  background:white;
+  color:var(--ink);
+  font-size:19px;
+  white-space:normal;
+}
+.option.selected{background:#e1f4ec;border-color:var(--green)}
+.option.correct{background:#d8f5e1;border-color:#269b72}
+.option.wrong{background:#ffe5e5;border-color:#d56464}
+input,textarea,select{
+  background:white;
+  border:1px solid #c9d7e5;
+  border-radius:12px;
+  padding:12px;
+  color:var(--ink);
+}
+input[type=text],textarea{width:100%;font-size:19px}
+textarea{min-height:110px;resize:vertical}
+input:focus,textarea:focus{
+  outline:2px solid #84cbb0;
+  outline-offset:2px;
+}
+.answer-area{
+  padding:15px;
+  min-height:75px;
+  border:2px dashed #bdcedc;
+  border-radius:14px;
+  margin:12px 0;
+}
+.tile{
+  border:1px solid #cdd9e5;
+  background:#eef3f9;
+  color:var(--ink);
+  font-size:19px;
+}
+.tile.used{opacity:.25}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:20px;
+}
+.actions .primary{flex:1}
+.feedback{
+  border-radius:15px;
+  padding:16px;
+  margin:15px 0;
+  white-space:pre-wrap;
+}
+.good{background:#e1f6e9;color:#176747}
+.bad{background:#ffeded;color:#a53636}
+.notice{
+  padding:12px;
+  border-radius:12px;
+  background:#fff4d9;
+  color:#75571b;
+  font-size:14px;
+}
+.score{font-size:56px;font-weight:bold;color:var(--green)}
+.stars{font-size:34px;color:#e6ad36}
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{
+  padding:10px 8px;
+  border-bottom:1px solid var(--line);
+  text-align:center;
+}
+th{background:#edf3f9}
+.menu-board{
+  background:#fbf8f1;
+  border:2px solid #d8c8aa;
+  border-radius:16px;
+  padding:16px;
+  margin:12px 0;
+}
+.menu-board th{background:#efe7d7}
+.bottle{
+  display:inline-flex;
+  width:54px;
+  height:100px;
+  margin:18px 6px 0;
+  border:3px solid #7d9fb0;
+  border-radius:12px 12px 9px 9px;
+  background:linear-gradient(#fff 20%,#ffcb73 20%);
+  position:relative;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:bold;
+}
+.bottle:before{
+  content:"";
+  width:26px;
+  height:15px;
+  border-radius:4px 4px 0 0;
+  background:#7396ae;
+  position:absolute;
+  top:-17px;
+}
+@media(max-width:480px){
+  .card{padding:16px}
+  .option{font-size:16px}
+  .stem{font-size:21px}
+  .picture{font-size:58px}
+}
+@media print{
+  header,.no-print,button{display:none!important}
+  body{background:white}
+  main{max-width:none;padding:0}
+  .card{box-shadow:none;break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="row between">
+      <strong>🌱 KOREAN QUEST · 6</strong>
+      <select id="language" aria-label="Language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="mn">Монгол</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
+    <div class="status">
+      <span id="xp">⚡ 0 XP</span>
+      <span id="combo">🔥 0 COMBO</span>
+      <span id="stars">⭐ 0 / 21</span>
+      <span id="timer">⏱ 00:00</span>
+    </div>
+    <div class="bar">
+      <div id="globalProgress" style="width:0%"></div>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<script>
+"use strict";
+
+/* =====================================
+   1. 기본 설정 및 다국어 안내
+===================================== */
+
+const KEY="SNU_KOREAN_1A_CH6_V1";
+const LANGS=["ko","en","vi","mn","zh"];
+const PASS=70;
+
+const L={
+  map:["미션 목록","Missions","Danh sách nhiệm vụ","Даалгаврын жагсаалт","任务列表"],
+  start:["시작하기","Start","Bắt đầu","Эхлэх","开始"],
+  resume:["이어 풀기","Resume","Tiếp tục","Үргэлжлүүлэх","继续答题"],
+  locked:["잠김","Locked","Đã khóa","Түгжээтэй","未解锁"],
+  done:["완료","Completed","Hoàn thành","Дууссан","已完成"],
+  check:["정답 확인","Check answer","Kiểm tra","Шалгах","检查答案"],
+  next:["다음 문제","Next","Câu tiếp theo","Дараагийн асуулт","下一题"],
+  retry:["오답 다시 풀기","Retry mistakes","Làm lại câu sai","Алдаагаа засах","重做错题"],
+  correct:["정답입니다!","Correct!","Chính xác!","Зөв байна!","回答正确！"],
+  incorrect:["다시 확인해 보세요.","Review the answer.","Hãy xem lại đáp án.","Хариугаа шалгана уу.","请查看正确答案。"],
+  answer:["정답","Answer","Đáp án","Зөв хариулт","正确答案"],
+  pass:["미션 통과!","Mission passed!","Đã vượt qua!","Даалгавраа давлаа!","任务通过！"],
+  fail:["70% 이상 맞혀야 다음 미션으로 이동할 수 있어요.","Score at least 70% to unlock the next mission.","Cần đạt ít nhất 70% để mở nhiệm vụ tiếp theo.","Дараагийн даалгаварт орохын тулд 70%-аас доошгүй авах хэрэгтэй.","正确率达到70%才能解锁下一任务。"],
+  listen:["듣기","Listen","Nghe","Сонсох","听录音"],
+  hint:["도움말","Hint","Gợi ý","Санамж","提示"],
+  report:["최종 결과표","Final report","Kết quả cuối cùng","Эцсийн дүн","最终成绩"],
+  name:["이름","Name","Họ và tên","Нэр","姓名"],
+  student:["학번","Student ID","Mã sinh viên","Оюутны дугаар","学号"],
+  print:["결과표 인쇄 / PDF 저장","Print / Save PDF","In / Lưu PDF","Хэвлэх / PDF хадгалах","打印 / 保存PDF"],
+  copy:["결과 복사","Copy results","Sao chép kết quả","Дүн хуулах","复制成绩"],
+  copied:["복사했습니다.","Copied.","Đã sao chép.","Хууллаа.","已复制。"],
+  home:["전체 단원 목록","All lessons","Tất cả bài học","Бүх хичээл","全部课程"],
+  reset:["처음부터 다시 시작","Restart","Bắt đầu lại","Дахин эхлэх","重新开始"],
+  confirm:["모든 학습 기록을 삭제할까요?","Delete all progress?","Xóa toàn bộ tiến độ?","Бүх явцыг устгах уу?","删除所有学习记录吗？"],
+  restored:["이전 학습 기록을 복구했습니다.","Previous progress restored.","Đã khôi phục tiến độ.","Өмнөх явцыг сэргээв.","已恢复学习进度。"],
+  enter:["답을 입력하거나 선택하세요.","Enter or select an answer.","Nhập hoặc chọn đáp án.","Хариултаа оруулах буюу сонгоно уу.","请输入或选择答案。"],
+  free:["작성 완료 · 교수 확인 문항","Saved for teacher review","Đã lưu để giáo viên xem","Багш шалгахаар хадгаллаа","已保存，等待教师批阅"],
+  first:["최초 점수","First score","Điểm lần đầu","Эхний оноо","首次成绩"],
+  latest:["현재 점수","Current score","Điểm hiện tại","Одоогийн оноо","当前成绩"],
+  time:["풀이 시간","Time spent","Thời gian làm bài","Зарцуулсан хугацаа","答题时间"],
+  firstTime:["최초 풀이","First attempt","Lần đầu","Эхний оролдлого","首次用时"],
+  retryTime:["재도전","Retry","Làm lại","Дахин оролдсон","重做用时"],
+  totalTime:["총 소요 시간","Total time","Tổng thời gian","Нийт хугацаа","总用时"],
+  clear:["지우기","Clear","Xóa","Арилгах","清空"],
+  storage:["자동 저장을 사용할 수 없습니다. 이 페이지를 닫지 마세요.","Storage unavailable. Keep this page open.","Không thể tự động lưu. Đừng đóng trang.","Автоматаар хадгалах боломжгүй. Хуудсыг бүү хаа.","无法自动保存，请勿关闭页面。"],
+  audioError:["한국어 음성을 재생할 수 없습니다.","Korean audio is unavailable.","Không thể phát âm thanh tiếng Hàn.","Солонгос аудио тоглуулах боломжгүй.","无法播放韩语音频。"],
+  capture:["이름과 학번을 입력한 후 결과표를 캡처하여 제출하세요.","Enter your name and ID, then submit a screenshot.","Nhập tên và mã sinh viên, chụp màn hình và nộp.","Нэр, дугаараа бичээд дэлгэцийн зургийг явуулна уу.","输入姓名和学号后截图提交。"],
+  identity:["이름과 학번을 모두 입력하세요.","Enter both name and student ID.","Nhập cả họ tên và mã sinh viên.","Нэр, дугаараа оруулна уу.","请输入姓名和学号。"]
+};
+
+const INS={
+  choose:["알맞은 답을 고르세요.","Choose the correct answer.","Chọn đáp án đúng.","Зөв хариултыг сонгоно уу.","请选择正确答案。"],
+  word:["알맞은 한국어 단어를 쓰세요.","Write the Korean word.","Viết từ tiếng Hàn phù hợp.","Тохирох солонгос үгийг бичнэ үү.","请填写正确的韩语单词。"],
+  number:["숫자를 한글로 쓰세요.","Write the number in Korean.","Viết số bằng chữ Hàn.","Тоог солонгос үсгээр бичнэ үү.","请用韩文书写数字。"],
+  particle:["조사만 쓰세요.","Write only the particle.","Chỉ viết trợ từ.","Зөвхөн нөхцөлийг бичнэ үү.","只填写助词。"],
+  ending:["알맞게 활용한 용언을 쓰세요.","Write the correctly conjugated verb or adjective.","Viết động từ hoặc tính từ đã chia đúng.","Үйл үг эсвэл тэмдэг нэрийг зөв хувилган бичнэ үү.","请填写正确变形后的动词或形容词。"],
+  fix:["잘못된 부분만 고쳐 쓰세요.","Correct only the incorrect part.","Chỉ sửa phần sai.","Зөвхөн буруу хэсгийг засна уу.","只修改错误部分。"],
+  sentence:["문장 전체를 쓰세요.","Write the complete sentence.","Viết cả câu hoàn chỉnh.","Өгүүлбэрийг бүтнээр нь бичнэ үү.","请写出完整句子。"],
+  tiles:["어절을 순서대로 선택해 문장을 만드세요.","Tap the words in the correct order.","Chọn các từ theo đúng thứ tự.","Үгсийг зөв дарааллаар сонгоно уу.","请按正确顺序排列词语。"],
+  audio:["음성을 듣고 알맞은 답을 고르세요.","Listen and choose the correct answer.","Nghe và chọn đáp án đúng.","Сонсоод зөв хариултыг сонгоно уу.","请听录音并选择正确答案。"],
+  comma:["두 답을 순서대로 쉼표로 구분하여 쓰세요.","Write both answers in order, separated by a comma.","Viết hai đáp án theo thứ tự, cách nhau bằng dấu phẩy.","Хоёр хариултыг дарааллаар таслалаар тусгаарлан бичнэ үү.","请按顺序填写两个答案，并用逗号分隔。"],
+  free:["조건에 맞게 세 문장을 쓰세요. 자동 채점하지 않습니다.","Write three sentences following the prompts. Not automatically graded.","Viết ba câu theo yêu cầu. Không chấm tự động.","Шаардлагын дагуу гурван өгүүлбэр бичнэ үү. Автоматаар дүгнэхгүй.","请按要求写三个句子。本题不自动评分。"]
+};
+
+const MISSIONS=[
+  ["🍎",["음식과 과일 탐험","Food and fruit","Khám phá đồ ăn và trái cây","Хоол ба жимс","食物与水果"]],
+  ["🛒",["시장 장보기","Shopping","Mua sắm","Дэлгүүр хэсэх","市场购物"]],
+  ["🔎",["문법 오류 탐정","Grammar detective","Thám tử ngữ pháp","Дүрмийн мөрдөгч","语法侦探"]],
+  ["🧩",["주문 문장 퍼즐","Sentence puzzle","Xếp câu gọi món","Өгүүлбэр эвлүүлэх","点餐句子拼图"]],
+  ["🎧",["듣고 주문하기","Listen and order","Nghe và gọi món","Сонсоод захиалах","听力与点餐"]],
+  ["🍽️",["식당과 시장","Restaurant and market","Nhà hàng và chợ","Зоогийн газар ба зах","餐厅与市场"]],
+  ["✍️",["실전 쓰기","Writing challenge","Thử thách viết","Бичих дасгал","实战写作"]]
+];
+
+/* =====================================
+   2. 문항 생성 함수
+===================================== */
+
+const C=(stem,answer,options,target,extra={})=>({
+  type:"choice",ins:"choose",stem,
+  answers:[answer],options,target,...extra
+});
+
+const W=(stem,answers,ins,target,extra={})=>({
+  type:"write",stem,ins,
+  answers:Array.isArray(answers)?answers:[answers],
+  target,...extra
+});
+
+const T=(stem,blocks,answers,target)=>({
+  type:"tiles",ins:"tiles",stem,blocks,
+  answers:Array.isArray(answers)?answers:[answers],
+  target
+});
+
+const A=(stem,audio,answer,options,target)=>C(
+  stem,answer,options,target,{audio,ins:"audio"}
+);
+
+const MENU=[
+  ["김밥",3000],
+  ["비빔밥",7000],
+  ["냉면",8000],
+  ["갈비탕",10000],
+  ["커피",2500],
+  ["주스",2000]
+];
+
+const MARKET=[
+  ["사과",1500],
+  ["딸기",1000],
+  ["귤",500],
+  ["오렌지",1200]
+];
+
+/* =====================================
+   3. 6과 전체 문제
+===================================== */
+
+const DATA=[
+
+/* MISSION 1: 어휘 8문항 */
+
+[
+  C("무엇이에요?","딸기",
+    ["사과","딸기","귤","수박"],"음식·과일 어휘",
+    {pic:"🍓"}),
+
+  C("무엇이에요?","수박",
+    ["수박","귤","사과","딸기"],"음식·과일 어휘",
+    {pic:"🍉"}),
+
+  C("무엇이에요?","샌드위치",
+    ["햄버거","피자","샌드위치","스파게티"],"음식·과일 어휘",
+    {pic:"🥪"}),
+
+  C("무엇이에요?","피자",
+    ["피자","김밥","불고기","냉면"],"음식·과일 어휘",
+    {pic:"🍕"}),
+
+  W("무엇이에요?","사과","word","음식·과일 어휘",
+    {pic:"🍎"}),
+
+  W("무엇이에요?","햄버거","word","음식·과일 어휘",
+    {pic:"🍔"}),
+
+  C("과일이 아닌 것을 고르세요.","김밥",
+    ["딸기","수박","김밥","사과"],"음식·과일 어휘"),
+
+  C("음료를 고르세요.","주스",
+    ["갈비탕","불고기","주스","비빔밥"],"음식·과일 어휘")
+],
+
+/* MISSION 2: 수량, 단위 명사, 가격 8문항 */
+
+[
+  C("사과 세 (     ) 주세요.","개",
+    ["잔","개","그릇","병"],"단위 명사",
+    {pic:"🍎 🍎 🍎"}),
+
+  C("커피 두 (     ) 주세요.","잔",
+    ["개","병","잔","그릇"],"단위 명사",
+    {pic:"☕ ☕"}),
+
+  C("주스 두 (     ) 주세요.","병",
+    ["개","그릇","병","잔"],"단위 명사",
+    {bottles:2}),
+
+  C("라면 한 (     ) 주세요.","그릇",
+    ["그릇","병","잔","명"],"단위 명사",
+    {pic:"🍜"}),
+
+  W("3 → (     ) 개","세","word","고유어 수사"),
+
+  W("4 → (     ) 잔","네","word","고유어 수사"),
+
+  C("2,500원","이천오백 원",
+    ["이천오십 원","이천오백 원","이만오천 원","오천이백 원"],
+    "가격·한자어 수사"),
+
+  W("8,000원 → (     ) 원","팔천","number","가격·한자어 수사")
+],
+
+/* MISSION 3: 문법 오류 탐정 8문항 */
+
+[
+  W("어서 오으세요.","오세요","fix","V-(으)세요"),
+
+  W("여기 앉세요.","앉으세요","fix","V-(으)세요"),
+
+  W("잠깐만 기다리으세요.","기다리세요","fix","V-(으)세요"),
+
+  W("사과 셋 개 주세요.","세","fix","고유어 수사"),
+
+  W("커피 둘 잔 주세요.","두","fix","고유어 수사"),
+
+  W("커피이 맛있어요.","가","particle","N이/가 A-아요/어요"),
+
+  W("가방가 비싸요.","이","particle","N이/가 A-아요/어요"),
+
+  W("이 음식이 맛있아요.","맛있어요","fix",
+    "N이/가 A-아요/어요")
+],
+
+/* MISSION 4: 문장 퍼즐 8문항 */
+
+[
+  T("🍎 3",
+    ["사과","세","개","주세요."],
+    "사과 세 개 주세요.","단위 명사"),
+
+  T("☕ 2",
+    ["커피","두","잔","주세요."],
+    "커피 두 잔 주세요.","단위 명사"),
+
+  T("🍜 1",
+    ["라면","한","그릇","주세요."],
+    "라면 한 그릇 주세요.","단위 명사"),
+
+  T("앉다",
+    ["여기","앉으세요."],
+    "여기 앉으세요.","V-(으)세요"),
+
+  T("기다리다",
+    ["잠깐만","기다리세요."],
+    "잠깐만 기다리세요.","V-(으)세요"),
+
+  T("비빔밥 / 맛있다",
+    ["비빔밥이","맛있어요."],
+    "비빔밥이 맛있어요.","N이/가 A-아요/어요"),
+
+  T("운동화 / 비싸다",
+    ["운동화가","비싸요."],
+    "운동화가 비싸요.","N이/가 A-아요/어요"),
+
+  T("가: 김밥 한 개 주세요.\n나: 네.\n가: (                 )",
+    ["주스도","한","잔","주세요."],
+    "주스도 한 잔 주세요.","N도")
+],
+
+/* MISSION 5: 듣기 8문항 */
+
+[
+  A("몇 개를 주문해요?",
+    "사과 네 개 주세요.","네 개",
+    ["두 개","세 개","네 개","다섯 개"],"고유어 수사"),
+
+  A("몇 잔을 주문해요?",
+    "커피 두 잔 주세요.","두 잔",
+    ["한 잔","두 잔","세 잔","네 잔"],"단위 명사"),
+
+  A("무엇을 몇 그릇 주문해요?",
+    "비빔밥 세 그릇 주세요.","비빔밥 세 그릇",
+    ["냉면 세 그릇","비빔밥 두 그릇",
+     "비빔밥 세 그릇","냉면 두 그릇"],"단위 명사"),
+
+  A("얼마예요?",
+    "칠천오백 원이에요.","7,500원",
+    ["7,000원","7,500원","7,050원","5,700원"],
+    "가격·한자어 수사"),
+
+  A("얼마예요?",
+    "만 이천 원이에요.","12,000원",
+    ["1,200원","10,200원","12,000원","20,000원"],
+    "가격·한자어 수사"),
+
+  A("어떤 말이에요?",
+    "잠깐만 기다리세요.","기다리세요",
+    ["앉으세요","기다리세요","오세요","가세요"],"V-(으)세요"),
+
+  A("알맞은 말을 고르세요.",
+    "운동화가 비싸요.","비싸요",
+    ["싸요","좋아요","비싸요","깨끗해요"],
+    "N이/가 A-아요/어요"),
+
+  A("추가로 주문한 것은 무엇이에요?",
+    "김밥 한 개 주세요. 주스도 한 잔 주세요.",
+    "주스",["김밥","커피","주스","라면"],"N도")
+],
+
+/* MISSION 6: 읽기와 대화 10문항 */
+
+[
+  C("가: 비빔밥 한 그릇에 얼마예요?\n나: (     ) 원이에요.",
+    "칠천",["삼천","이천","칠천","팔천"],
+    "가격·한자어 수사",{menu:MENU,menuTitle:"식당 메뉴판"}),
+
+  C("커피 두 잔에 얼마예요?",
+    "오천 원",["이천오백 원","사천 원","오천 원","육천 원"],
+    "가격·한자어 수사",{menu:MENU,menuTitle:"식당 메뉴판"}),
+
+  C("귤 네 개에 얼마예요?",
+    "이천 원",["오백 원","천 원","이천 원","사천 원"],
+    "가격·한자어 수사",{menu:MARKET,menuTitle:"과일 가격표 · 한 개"}),
+
+  C("메뉴판에서 어느 음식이 제일 비싸요?",
+    "갈비탕",["김밥","비빔밥","냉면","갈비탕"],
+    "형용사 어휘",{menu:MENU,menuTitle:"식당 메뉴판"}),
+
+  W("가: 커피 한 잔하고 주스 한 잔 주세요.\n나: 네, (     ) 원이에요.",
+    "사천오백","number","가격·한자어 수사",
+    {menu:MENU,menuTitle:"식당 메뉴판"}),
+
+  C("가: 어서 오세요. 여기 (     ). (앉다)\n나: 네, 감사합니다.",
+    "앉으세요",["앉아요","앉세요","앉으세요","앉어요"],
+    "V-(으)세요"),
+
+  W("가: 뭐가 맛있어요?\n나: 비빔밥(     ) 맛있어요.",
+    "이","particle","N이/가 A-아요/어요"),
+
+  W("가: 커피가 비싸요?\n나: 아니요. 커피가 (     ). (싸다)",
+    "싸요","ending","N이/가 A-아요/어요"),
+
+  W("가: 김밥 한 개 주세요.\n나: 네.\n가: 그리고 주스(     ) 한 잔 주세요.",
+    "도","particle","N도"),
+
+  W("가: 사과 두 개 주세요.\n나: 네.\n가: 오렌지(     ) 세 (     ) 주세요.",
+    "도,개","comma","N도·단위 명사")
+],
+
+/* MISSION 7: 직접 쓰기 5문항 */
+
+[
+  W("앉다 → (     )",
+    "앉으세요","ending","V-(으)세요"),
+
+  W("커피(     ) (     ). (맛있다)",
+    "가,맛있어요","comma","N이/가 A-아요/어요"),
+
+  W("그림을 보고 주문하는 문장을 쓰세요.\n주스 / 3",
+    "주스 세 병 주세요.","sentence","단위 명사",
+    {bottles:3}),
+
+  W("가: 사과 두 개 주세요.\n나: 네.\n가: (              )\n\n추가 주문: 귤 / 3",
+    ["귤도 세 개 주세요.","귤 세 개도 주세요."],
+    "sentence","N도"),
+
+  {
+    type:"free",
+    ins:"free",
+    stem:"여러분은 식당에 있어요.\n\n① 좋아하는 음식의 맛을 말하세요.\n② 가격을 물어보세요.\n③ '-도'와 '주세요'를 사용해서 추가로 주문하세요.",
+    target:"자유 쓰기",
+    answers:[]
+  }
+]
+
+];
+
+/* =====================================
+   4. 상태 저장 및 복구
+===================================== */
+
+const initial=()=>({
+  lang:"ko",
+  mode:"map",
+  mission:null,
+  queue:[],
+  pos:0,
+  retrying:false,
+  passed:Array(7).fill(false),
+  first:{},
+  latest:{},
+  earned:{},
+  order:{},
+  draft:"",
+  selected:null,
+  tiles:[],
+  feedback:null,
+  times:Array.from({length:7},()=>({first:0,retry:0})),
+  xp:0,
+  combo:0,
+  maxCombo:0,
+  hints:0,
+  audioCount:0,
+  freeText:"",
+  name:"",
+  student:""
+});
+
+let state=initial();
+let restored=false;
+let storageOK=true;
+
+try{
+  const raw=localStorage.getItem(KEY);
+  if(raw){
+    const saved=JSON.parse(raw);
+    if(saved && Array.isArray(saved.times)
+      && saved.times.length===7
+      && ["map","quiz","result","report"].includes(saved.mode)){
+      state={...initial(),...saved};
+      if(state.mode==="quiz"&&!current()){
+        state.mode="map";
+        state.mission=null;
+      }
+      restored=true;
+    }
+  }
+}catch(e){storageOK=false}
+
+function save(){
+  try{
+    localStorage.setItem(KEY,JSON.stringify(state));
+    storageOK=true;
+  }catch(e){storageOK=false}
+}
+
+function local(arr){
+  return arr[LANGS.indexOf(state.lang)]||arr[0];
+}
+function tr(key){return local(L[key]||[key])}
+function esc(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+function norm(v){
+  return String(v??"")
+    .normalize("NFC")
+    .replace(/\s+/g,"")
+    .replace(/[.!?。！？]/g,"")
+    .replace(/，/g,",")
+    .trim();
+}
+function shuffle(arr){
+  const a=[...arr];
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+function key(m,i){return m+"-"+i}
+function current(){
+  const m=state.mission;
+  const i=state.queue[state.pos];
+  if(m===null||!DATA[m]||!DATA[m][i])return null;
+  return {m,i,q:DATA[m][i],k:key(m,i)};
+}
+function scored(m){
+  return DATA[m].map((q,i)=>({q,i}))
+    .filter(x=>x.q.type!=="free");
+}
+function percent(m,which="latest"){
+  const items=scored(m);
+  const correct=items.filter(
+    x=>state[which][key(m,x.i)]===true
+  ).length;
+  return Math.round(correct/items.length*100);
+}
+function starsFor(m){
+  if(!state.passed[m])return 0;
+  const p=percent(m);
+  return p===100?3:p>=85?2:1;
+}
+function complete(){
+  return state.passed.every(Boolean);
+}
+function clearDraft(){
+  state.draft="";
+  state.selected=null;
+  state.tiles=[];
+  state.feedback=null;
+}
+function optionOrder(c){
+  if(!state.order[c.k]){
+    const arr=c.q.type==="tiles"?c.q.blocks:c.q.options;
+    state.order[c.k]=shuffle(arr.map((_,i)=>i));
+    save();
+  }
+  return state.order[c.k];
+}
+
+/* =====================================
+   5. 실제 화면 이용 시간 측정
+
+   화면이 숨겨지거나 포커스를 잃으면 정지.
+   채점 결과를 확인하는 시간은 제외.
+===================================== */
+
+let lastTick=null;
+
+function running(){
+  return state.mode==="quiz"
+    && state.mission!==null
+    && !state.feedback
+    && !document.hidden
+    && document.hasFocus();
+}
+
+function tick(){
+  const now=performance.now();
+
+  if(lastTick!==null&&state.mission!==null){
+    const elapsed=Math.min(
+      Math.max(0,now-lastTick),2000
+    );
+    const phase=state.retrying?"retry":"first";
+    state.times[state.mission][phase]+=elapsed;
+  }
+
+  lastTick=running()?now:null;
+}
+
+function fmt(ms){
+  const s=Math.floor(ms/1000);
+  const h=Math.floor(s/3600);
+  const m=Math.floor((s%3600)/60);
+  const r=s%60;
+  return (h?String(h).padStart(2,"0")+":":"")
+    +String(m).padStart(2,"0")+":"
+    +String(r).padStart(2,"0");
+}
+function totalTime(){
+  return state.times.reduce(
+    (sum,t)=>sum+t.first+t.retry,0
+  );
+}
+function missionTime(m){
+  const t=state.times[m];
+  return t.first+t.retry;
+}
+function updateHeader(){
+  document.getElementById("xp").textContent="⚡ "+state.xp+" XP";
+  document.getElementById("combo").textContent="🔥 "+state.combo+" COMBO";
+  document.getElementById("stars").textContent="⭐ "+
+    MISSIONS.reduce((n,_,m)=>n+starsFor(m),0)+" / 21";
+
+  const answered=Object.keys(state.latest)
+    .filter(k=>typeof state.latest[k]==="boolean").length;
+
+  document.getElementById("globalProgress").style.width=
+    Math.min(100,answered/54*100)+"%";
+
+  document.getElementById("timer").textContent="⏱ "+
+    fmt(state.mission===null?totalTime():missionTime(state.mission));
+
+  const clock=document.getElementById("missionClock");
+  if(clock&&state.mission!==null){
+    clock.textContent=fmt(missionTime(state.mission));
+  }
+}
+
+setInterval(()=>{
+  tick();
+  updateHeader();
+  if(lastTick!==null)save();
+},1000);
+
+function onLifecycle(){
+  tick();
+  save();
+  updateHeader();
+}
+
+document.addEventListener("visibilitychange",()=>{
+  onLifecycle();
+  if(document.hidden&&"speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+});
+window.addEventListener("blur",onLifecycle);
+window.addEventListener("focus",onLifecycle);
+window.addEventListener("pagehide",()=>{
+  tick();
+  lastTick=null;
+  save();
+  if("speechSynthesis" in window)speechSynthesis.cancel();
+});
+window.addEventListener("pageshow",()=>{
+  lastTick=running()?performance.now():null;
+  updateHeader();
+});
+
+/* =====================================
+   6. 화면 출력
+===================================== */
+
+const app=document.getElementById("app");
+
+function btn(label,action,cls="secondary",disabled=false){
+  return `<button class="${cls}" onclick="${action}"
+    ${disabled?"disabled":""}>${esc(label)}</button>`;
+}
+
+function notice(){
+  return storageOK?"":`<div class="notice">${esc(tr("storage"))}</div>`;
+}
+
+function instruction(q){
+  const arr=INS[q.ins];
+  return `<div class="instruction">
+    <strong>${esc(arr[0])}</strong>
+    ${state.lang!=="ko"?`<div>${esc(local(arr))}</div>`:""}
+  </div>`;
+}
+function render(){
+  tick();
+  document.getElementById("language").value=state.lang;
+
+  if(state.mode==="quiz")renderQuiz();
+  else if(state.mode==="result")renderResult();
+  else if(state.mode==="report")renderReport();
+  else renderMap();
+
+  lastTick=running()?performance.now():null;
+  save();
+  updateHeader();
+  window.scrollTo(0,0);
+}
+
+function activeMission(){
+  return state.mission!==null&&
+    state.queue.length>0;
+}
+function unlocked(m){
+  return m===0||state.passed[m-1];
+}
+
+function renderMap(){
+  let restoredHTML="";
+  if(restored){
+    restoredHTML=`<div class="notice">✓ ${esc(tr("restored"))}</div>`;
+    restored=false;
+  }
+
+  app.innerHTML=`
+    ${restoredHTML}
+    ${notice()}
+
+    <section class="card hero">
+      <div style="font-size:65px">🛒 🥪 🍎</div>
+      <small>서울대 한국어 1A · LESSON 6</small>
+      <h1>얼마예요?</h1>
+      <p>How much is it?</p>
+      <p>7 MISSIONS · 55 QUESTIONS</p>
+    </section>
+
+    <section class="card">
+      <h2>${esc(tr("map"))}</h2>
+      ${MISSIONS.map((item,m)=>{
+        const canResume=activeMission()&&state.mission===m;
+        const allowed=canResume||
+          (unlocked(m)&&!activeMission()&&!state.passed[m]);
+        const status=canResume?tr("resume"):
+          state.passed[m]?tr("done"):
+          allowed?tr("start"):tr("locked");
+        return `<button
+          class="mission ${state.passed[m]?"done":""}"
+          onclick="startMission(${m})"
+          ${allowed?"":"disabled"}>
+          <span class="mission-icon">${item[0]}</span>
+          <span class="mission-info">
+            <small>MISSION ${m+1} · ${DATA[m].length}</small><br>
+            <strong>${esc(local(item[1]))}</strong><br>
+            <small>${status} · ${fmt(missionTime(m))}</small>
+          </span>
+          <span>${state.passed[m]?"⭐".repeat(starsFor(m)):canResume?"▶":allowed?"→":"🔒"}</span>
+        </button>`;
+      }).join("")}
+
+      ${complete()?btn(tr("report"),"openReport()","primary"):""}
+    </section>
+
+    <div class="actions no-print">
+      ${btn(tr("home"),"goHome()")}
+      ${btn(tr("reset"),"resetAll()","danger")}
+    </div>`;
+}
+
+function startMission(m){
+  if(activeMission()&&state.mission===m){
+    state.mode=state.pos>=state.queue.length?"result":"quiz";
+    render();
+    return;
+  }
+  if(activeMission()||!unlocked(m)||state.passed[m])return;
+
+  state.mission=m;
+  state.queue=DATA[m].map((_,i)=>i);
+  state.pos=0;
+  state.retrying=false;
+  clearDraft();
+  state.mode="quiz";
+  render();
+}
+
+function menuHTML(q){
+  if(!q.menu)return "";
+  return `<div class="menu-board">
+    <h3 class="center">${esc(q.menuTitle)}</h3>
+    <table>
+      <tbody>
+        ${q.menu.map(row=>`
+        <tr><td>${esc(row[0])}</td>
+        <td>${row[1].toLocaleString("ko-KR")}원</td></tr>
+        `).join("")}
+      </tbody>
+    </table>
+  </div>`;
+}
+
+function pictureHTML(q){
+  if(q.pic)return `<div class="picture">${esc(q.pic)}</div>`;
+  if(q.bottles)return `<div class="picture">${
+    Array.from({length:q.bottles},()=>
+      '<span class="bottle">주스</span>'
+    ).join("")
+  }</div>`;
+  return "";
+}
+
+function renderQuiz(){
+  const c=current();
+
+  if(!c){
+    state.mode="result";
+    renderResult();
+    return;
+  }
+
+  const {q,m,k}=c;
+  const locked=state.feedback!==null;
+
+  let restoredHTML="";
+  if(restored){
+    restoredHTML=`<div class="notice">✓ ${esc(tr("restored"))}</div>`;
+    restored=false;
+  }
+
+  let content="";
+
+  if(q.type==="choice"){
+    content=`<div class="choices">
+      ${optionOrder(c).map(i=>{
+        const value=q.options[i];
+        let cls="option";
+
+        if(state.selected===i)cls+=" selected";
+        if(locked&&norm(value)===norm(q.answers[0]))cls+=" correct";
+        if(locked&&state.selected===i&&!state.feedback.correct)cls+=" wrong";
+
+        return `<button class="${cls}"
+          onclick="choose(${i})" ${locked?"disabled":""}>
+          ${esc(value)}
+        </button>`;
+      }).join("")}
+    </div>`;
+
+  }else if(q.type==="tiles"){
+    content=`
+      <div class="answer-area row">
+        ${state.tiles.map((i,index)=>
+          `<button class="tile" onclick="removeTile(${index})"
+            ${locked?"disabled":""}>${esc(q.blocks[i])}</button>`
+        ).join("")}
+      </div>
+      <div class="row">
+        ${optionOrder(c).map(i=>
+          `<button class="tile ${state.tiles.includes(i)?"used":""}"
+            onclick="addTile(${i})"
+            ${locked||state.tiles.includes(i)?"disabled":""}>
+            ${esc(q.blocks[i])}
+          </button>`
+        ).join("")}
+      </div>
+      <div style="margin-top:12px">
+        ${btn(tr("clear"),"clearTiles()","secondary",locked)}
+      </div>`;
+
+  }else if(q.type==="free"){
+    content=`<textarea id="answerInput"
+      oninput="writeInput(this.value)"
+      ${locked?"disabled":""}>${esc(state.draft)}</textarea>`;
+
+  }else{
+    content=`<input type="text" id="answerInput"
+      autocomplete="off" spellcheck="false"
+      value="${esc(state.draft)}"
+      oninput="writeInput(this.value)"
+      ${locked?"disabled":""}>`;
+  }
+
+  let feedbackHTML="";
+  if(locked){
+    const f=state.feedback;
+    feedbackHTML=`<div class="feedback ${f.correct===false?"bad":"good"}">
+      <strong>${q.type==="free"?esc(tr("free")):
+        f.correct?esc(tr("correct")):esc(tr("incorrect"))}</strong>
+      ${f.correct===false?`<div>${esc(tr("answer"))}:
+        ${esc(q.answers.map(a=>a.replace(/,/g,", ")).join(" / "))}</div>`:""}
+      ${q.audio?`<div>🎧 ${esc(q.audio)}</div>`:""}
+    </div>`;
+  }
+
+  app.innerHTML=`
+    ${restoredHTML}${notice()}
+    <section class="card">
+      <div class="row between">
+        <strong>MISSION ${m+1}</strong>
+        <strong>${state.pos+1} / ${state.queue.length}</strong>
+      </div>
+
+      <h2>${MISSIONS[m][0]} ${esc(local(MISSIONS[m][1]))}</h2>
+
+      <div class="row between muted">
+        <span>${state.retrying?"🔁 "+esc(tr("retry")):""}</span>
+        <span>⏱ <strong id="missionClock">${fmt(missionTime(m))}</strong></span>
+      </div>
+
+      <div class="bar">
+        <div style="width:${(state.pos+(locked?1:0))/state.queue.length*100}%"></div>
+      </div>
+
+      ${instruction(q)}
+      ${menuHTML(q)}
+      ${pictureHTML(q)}
+
+      <div class="stem">${esc(q.stem)}</div>
+
+      ${q.audio?`
+        <p>${btn("🔊 "+tr("listen"),"playAudio()","secondary")}</p>
+      `:""}
+
+      ${content}
+
+      <div id="hintArea"></div>
+
+      ${feedbackHTML}
+
+      <div class="actions">
+        ${btn("☰ "+tr("map"),"backMap()","secondary")}
+        ${locked?"":btn("💡 "+tr("hint"),"showHint()","secondary")}
+        ${locked?
+          btn(tr("next"),"nextQuestion()","primary"):
+          btn(tr("check"),"checkAnswer()","primary")}
+      </div>
+    </section>`;
+
+  const input=document.getElementById("answerInput");
+
+  if(input&&q.type!=="free"){
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Enter"&&!e.isComposing&&e.keyCode!==229){
+        checkAnswer();
+      }
+    });
+  }
+}
+
+/* =====================================
+   7. 답변 입력 및 힌트
+===================================== */
+
+function choose(i){
+  if(state.feedback)return;
+  state.selected=i;
+  save();
+  renderQuiz();
+}
+
+function writeInput(value){
+  if(state.feedback)return;
+  state.draft=value;
+  save();
+}
+
+function addTile(i){
+  if(state.feedback||state.tiles.includes(i))return;
+  state.tiles.push(i);
+  save();
+  renderQuiz();
+}
+
+function removeTile(index){
+  if(state.feedback)return;
+  state.tiles.splice(index,1);
+  save();
+  renderQuiz();
+}
+
+function clearTiles(){
+  if(state.feedback)return;
+  state.tiles=[];
+  save();
+  renderQuiz();
+}
+
+/* 도움말은 정답을 직접 알려 주지 않음 */
+
+const HINTS={
+
+  "음식·과일 어휘":[
+    "그림이나 어휘의 의미를 생각하세요.",
+    "Think about the meaning of the word or image.",
+    "Hãy nghĩ về nghĩa của từ hoặc hình ảnh.",
+    "Үг эсвэл зургийн утгыг бодоорой.",
+    "请思考图片或词语的含义。"
+  ],
+
+  "단위 명사":[
+    "물건의 종류와 담긴 용기의 형태를 확인하세요.",
+    "Check the object and the type of container.",
+    "Xem loại đồ vật và vật đựng.",
+    "Эд зүйл болон савны төрлийг ажиглаарай.",
+    "请观察物品及其容器的类型。"
+  ],
+
+  "고유어 수사":[
+    "단위 명사 앞에서 수사의 형태가 달라질 수 있어요.",
+    "A native Korean number may change before a counter.",
+    "Số thuần Hàn có thể thay đổi trước danh từ đơn vị.",
+    "Тоолох нэгжийн өмнө тооны хэлбэр өөрчлөгдөж болно.",
+    "固有数词在量词前可能发生变化。"
+  ],
+
+  "가격·한자어 수사":[
+    "천, 백, 십의 자릿수를 확인하세요.",
+    "Check the thousands, hundreds and tens.",
+    "Chú ý hàng nghìn, hàng trăm và hàng chục.",
+    "Мянга, зуу, аравтын орныг шалгаарай.",
+    "请注意千位、百位和十位。"
+  ],
+
+  "V-(으)세요":[
+    "동사 어간에 받침이 있는지 확인하세요.",
+    "Check the final consonant of the verb stem.",
+    "Kiểm tra phụ âm cuối của thân động từ.",
+    "Үйл үгийн үндэс төгсгөлийн гийгүүлэгчтэй эсэхийг шалгаарай.",
+    "请检查动词词干是否有收音。"
+  ],
+
+  "N이/가 A-아요/어요":[
+    "명사의 받침과 형용사의 모음에 주의하세요.",
+    "Check the noun ending and the adjective vowel.",
+    "Chú ý phụ âm cuối của danh từ và nguyên âm của tính từ.",
+    "Нэр үгийн төгсгөл ба тэмдэг нэрийн эгшгийг шалгаарай.",
+    "请注意名词收音与形容词词干元音。"
+  ],
+
+  "N도":[
+    "앞의 내용에 다른 물건이나 행동이 추가되는 상황이에요.",
+    "Something is being added to the previous item or action.",
+    "Một đồ vật hoặc hành động được thêm vào nội dung trước.",
+    "Өмнөх зүйл эсвэл үйлдэлд өөр зүйл нэмэгдэж байна.",
+    "表示在前面的内容基础上增加其他事物或行为。"
+  ]
+
+};
+
+function showHint(){
+  const c=current();
+  if(!c||state.feedback)return;
+
+  const h=HINTS[c.q.target]||[
+    "문제에 제시된 상황과 조건을 확인하세요.",
+    "Check the situation and instructions.",
+    "Kiểm tra tình huống và yêu cầu.",
+    "Нөхцөл болон зааврыг шалгаарай.",
+    "请查看题目情境和要求。"
+  ];
+
+  state.hints++;
+  document.getElementById("hintArea").innerHTML=
+    `<div class="instruction">💡 ${esc(local(h))}</div>`;
+  save();
+}
+
+/* =====================================
+   8. 듣기 음성
+===================================== */
+
+function playAudio(){
+  const c=current();
+  if(!c||!c.q.audio)return;
+
+  if(!("speechSynthesis" in window)){
+    alert(tr("audioError"));
+    return;
+  }
+
+  const voices=speechSynthesis.getVoices();
+  const korean=voices.find(v=>v.lang.toLowerCase().startsWith("ko"));
+
+  if(voices.length&&!korean){
+    alert(tr("audioError"));
+    return;
+  }
+
+  speechSynthesis.cancel();
+
+  const u=new SpeechSynthesisUtterance(c.q.audio);
+  u.lang="ko-KR";
+  u.rate=0.82;
+  u.pitch=1;
+
+  if(korean)u.voice=korean;
+
+  u.onerror=e=>{
+    if(e.error!=="canceled"&&e.error!=="interrupted"){
+      alert(tr("audioError"));
+    }
+  };
+
+  state.audioCount++;
+  save();
+  speechSynthesis.speak(u);
+}
+
+/* =====================================
+   9. 채점
+===================================== */
+
+function getAnswer(c){
+  const q=c.q;
+
+  if(q.type==="choice"){
+    return state.selected===null?"":q.options[state.selected];
+  }
+  if(q.type==="tiles"){
+    return state.tiles.map(i=>q.blocks[i]).join(" ");
+  }
+  return state.draft;
+}
+
+function checkAnswer(){
+  const c=current();
+
+  if(!c||state.feedback)return;
+
+  const {q,k}=c;
+  const answer=getAnswer(c);
+
+  if(!answer.trim()||
+    (q.type==="tiles"&&state.tiles.length!==q.blocks.length)){
+    alert(tr("enter"));
+    return;
+  }
+
+  tick();
+
+  if(q.type==="free"){
+    state.freeText=answer;
+    state.feedback={correct:null,answer};
+    lastTick=null;
+    save();
+    renderQuiz();
+    updateHeader();
+    return;
+  }
+
+  const correct=q.answers.some(
+    a=>norm(a)===norm(answer)
+  );
+
+  if(!Object.prototype.hasOwnProperty.call(state.first,k)){
+    state.first[k]=correct;
+  }
+
+  state.latest[k]=correct;
+
+  if(correct){
+    state.combo++;
+    state.maxCombo=Math.max(state.maxCombo,state.combo);
+
+    if(!state.earned[k]){
+      state.earned[k]=true;
+      state.xp+=10;
+
+      if(state.combo%5===0){
+        state.xp+=5;
+      }
+    }
+
+  }else{
+    state.combo=0;
+  }
+
+  state.feedback={correct,answer};
+  lastTick=null;
+  save();
+  renderQuiz();
+  updateHeader();
+}
+
+function nextQuestion(){
+  if(!state.feedback)return;
+
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+
+  state.pos++;
+  clearDraft();
+
+  if(state.pos>=state.queue.length){
+    const m=state.mission;
+
+    if(percent(m)>=PASS){
+      state.passed[m]=true;
+    }
+
+    state.mode="result";
+  }else{
+    state.mode="quiz";
+  }
+
+  render();
+}
+
+/* =====================================
+   10. 미션 결과 및 오답 재도전
+===================================== */
+
+function wrongItems(m){
+  return scored(m)
+    .filter(x=>state.latest[key(m,x.i)]!==true)
+    .map(x=>x.i);
+}
+
+function renderResult(){
+  const m=state.mission;
+
+  if(m===null){
+    state.mode="map";
+    renderMap();
+    return;
+  }
+
+  const latest=percent(m);
+  const first=percent(m,"first");
+  const pass=latest>=PASS;
+  const wrong=wrongItems(m);
+
+  app.innerHTML=`
+    <section class="card center">
+      <div style="font-size:72px">${pass?"🏆":"💪"}</div>
+      <h2>${pass?esc(tr("pass")):esc(tr("fail"))}</h2>
+
+      <p>MISSION ${m+1} · ${esc(local(MISSIONS[m][1]))}</p>
+
+      <div class="score">${latest}%</div>
+      <div class="stars">${"★".repeat(starsFor(m))}${"☆".repeat(3-starsFor(m))}</div>
+
+      <p>${esc(tr("first"))}: ${first}%</p>
+      <p>${esc(tr("latest"))}: ${latest}%</p>
+
+      <table>
+        <tr>
+          <th>${esc(tr("firstTime"))}</th>
+          <th>${esc(tr("retryTime"))}</th>
+          <th>${esc(tr("totalTime"))}</th>
+        </tr>
+        <tr>
+          <td>${fmt(state.times[m].first)}</td>
+          <td>${fmt(state.times[m].retry)}</td>
+          <td>${fmt(missionTime(m))}</td>
+        </tr>
+      </table>
+
+      <div class="actions">
+        ${wrong.length?btn(
+          "🔁 "+tr("retry")+" ("+wrong.length+")",
+          "retryMission()",pass?"secondary":"primary"
+        ):""}
+
+        ${pass?btn(
+          complete()?tr("report"):tr("map"),
+          "finishMission()","primary"
+        ):""}
+      </div>
+    </section>
+
+    ${wrong.length?`
+      <section class="card">
+        <h3>${esc(tr("retry"))}</h3>
+        ${wrong.map(i=>`
+          <p>${i+1}. ${esc(DATA[m][i].stem)}</p>
+        `).join("")}
+      </section>
+    `:""}`;
+}
+
+function retryMission(){
+  const m=state.mission;
+  const wrong=wrongItems(m);
+
+  if(!wrong.length)return;
+
+  state.queue=wrong;
+  state.pos=0;
+  state.retrying=true;
+  state.combo=0;
+  clearDraft();
+
+  wrong.forEach(i=>delete state.order[key(m,i)]);
+
+  state.mode="quiz";
+  render();
+}
+
+function finishMission(){
+  if(state.mission===null||
+    percent(state.mission)<PASS)return;
+
+  state.mission=null;
+  state.queue=[];
+  state.pos=0;
+  state.retrying=false;
+  clearDraft();
+
+  state.mode=complete()?"report":"map";
+  render();
+}
+
+/* =====================================
+   11. 교수 제출용 결과
+===================================== */
+
+function overall(which){
+  const correct=Object.values(state[which])
+    .filter(x=>x===true).length;
+  return {
+    correct,
+    percent:Math.round(correct/54*100)
+  };
+}
+
+function targetStats(){
+  const result={};
+
+  DATA.forEach((items,m)=>{
+    items.forEach((q,i)=>{
+      if(q.type==="free")return;
+
+      const targets=q.target==="N도·단위 명사"
+        ?["N도","단위 명사"]:[q.target];
+
+      targets.forEach(target=>{
+        if(!result[target]){
+          result[target]={n:0,first:0,latest:0};
+        }
+
+        result[target].n++;
+
+        if(state.first[key(m,i)]===true){
+          result[target].first++;
+        }
+
+        if(state.latest[key(m,i)]===true){
+          result[target].latest++;
+        }
+      });
+    });
+  });
+
+  return result;
+}
+
+function openReport(){
+  if(!complete())return;
+  state.mission=null;
+  state.mode="report";
+  render();
+}
+
+function renderReport(){
+  const first=overall("first");
+  const latest=overall("latest");
+
+  app.innerHTML=`
+    <section class="card center hero">
+      <div style="font-size:70px">🏆</div>
+      <h1>6과 얼마예요?</h1>
+      <h2>${esc(tr("report"))}</h2>
+      <div class="score">${latest.percent}%</div>
+      <p>${latest.correct} / 54</p>
+      <p>⭐ ${MISSIONS.reduce((n,_,m)=>n+starsFor(m),0)} / 21</p>
+      <p>⚡ ${state.xp} XP · 🔥 MAX ${state.maxCombo}</p>
+    </section>
+
+    <section class="card">
+      <h3>${esc(tr("name"))}</h3>
+      <input type="text" value="${esc(state.name)}"
+        oninput="updateIdentity('name',this.value)">
+      <h3>${esc(tr("student"))}</h3>
+      <input type="text" value="${esc(state.student)}"
+        oninput="updateIdentity('student',this.value)">
+    </section>
+
+    <section class="card">
+      <h2>${esc(tr("report"))}</h2>
+      <p><strong>${esc(tr("first"))}:</strong>
+        ${first.correct}/54 (${first.percent}%)</p>
+
+      <p><strong>${esc(tr("latest"))}:</strong>
+        ${latest.correct}/54 (${latest.percent}%)</p>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>MISSION</th>
+              <th>${esc(tr("first"))}</th>
+              <th>${esc(tr("latest"))}</th>
+              <th>${esc(tr("firstTime"))}</th>
+              <th>${esc(tr("retryTime"))}</th>
+              <th>${esc(tr("totalTime"))}</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${MISSIONS.map((item,m)=>`
+              <tr>
+                <td>${m+1}. ${esc(local(item[1]))}</td>
+                <td>${percent(m,"first")}%</td>
+                <td>${percent(m)}%</td>
+                <td>${fmt(state.times[m].first)}</td>
+                <td>${fmt(state.times[m].retry)}</td>
+                <td>${fmt(missionTime(m))}</td>
+              </tr>
+            `).join("")}
+          </tbody>
+        </table>
+      </div>
+
+      <p><strong>⏱ ${esc(tr("totalTime"))}:
+        ${fmt(totalTime())}</strong></p>
+
+      <p>💡 ${esc(tr("hint"))}: ${state.hints}</p>
+      <p>🎧 ${esc(tr("listen"))}: ${state.audioCount}</p>
+    </section>
+
+    <section class="card">
+      <h2>학습 목표별 성취도</h2>
+
+      <div class="table-wrap">
+        <table>
+          <tr>
+            <th>학습 목표</th>
+            <th>${esc(tr("first"))}</th>
+            <th>${esc(tr("latest"))}</th>
+          </tr>
+          ${Object.entries(targetStats()).map(([target,t])=>`
+            <tr>
+              <td>${esc(target)}</td>
+              <td>${t.first}/${t.n} (${Math.round(t.first/t.n*100)}%)</td>
+              <td>${t.latest}/${t.n} (${Math.round(t.latest/t.n*100)}%)</td>
+            </tr>
+          `).join("")}
+        </table>
+      </div>
+
+      <small>복합 목표 문항은 두 학습 목표에 각각 반영합니다.</small>
+    </section>
+
+    <section class="card">
+      <h2>✍️ 실전 쓰기</h2>
+      <p class="muted">${esc(tr("free"))}</p>
+
+      <div style="white-space:pre-wrap;overflow-wrap:anywhere">
+        ${esc(state.freeText)}
+      </div>
+    </section>
+
+    <section class="card no-print">
+      <div class="instruction">${esc(tr("capture"))}</div>
+      <div class="actions">
+        ${btn(tr("print"),"printReport()","primary")}
+        ${btn(tr("copy"),"copyReport()")}
+        ${btn(tr("map"),"backMap()")}
+        ${btn(tr("home"),"goHome()")}
+      </div>
+    </section>`;
+}
+
+function updateIdentity(field,value){
+  if(!["name","student"].includes(field))return;
+  state[field]=value;
+  save();
+}
+
+function identityOK(){
+  if(!state.name.trim()||!state.student.trim()){
+    alert(tr("identity"));
+    return false;
+  }
+  return true;
+}
+
+function printReport(){
+  if(!identityOK())return;
+  save();
+  window.print();
+}
+
+function reportText(){
+  const first=overall("first");
+  const latest=overall("latest");
+
+  const lines=[
+    "서울대 한국어 1A - 6과 얼마예요?",
+    "이름: "+state.name,
+    "학번: "+state.student,
+    "최초 점수: "+first.correct+"/54 ("+first.percent+"%)",
+    "현재 점수: "+latest.correct+"/54 ("+latest.percent+"%)",
+    "XP: "+state.xp,
+    "최고 콤보: "+state.maxCombo,
+    "총 풀이 시간: "+fmt(totalTime()),
+    ""
+  ];
+
+  MISSIONS.forEach((item,m)=>{
+    lines.push(
+      "MISSION "+(m+1)+" "+item[1][0],
+      "최초: "+percent(m,"first")+"%",
+      "현재: "+percent(m)+"%",
+      "최초 풀이: "+fmt(state.times[m].first),
+      "재도전: "+fmt(state.times[m].retry),
+      "총 소요: "+fmt(missionTime(m)),
+      ""
+    );
+  });
+
+  lines.push("학습 목표별 성취도");
+
+  Object.entries(targetStats()).forEach(([target,t])=>{
+    lines.push(target+": 최초 "+t.first+"/"+t.n+
+      ", 현재 "+t.latest+"/"+t.n);
+  });
+
+  lines.push(
+    "",
+    "도움말: "+state.hints+"회",
+    "듣기 재생: "+state.audioCount+"회",
+    "",
+    "[자유 쓰기 - 교수 확인]",
+    state.freeText
+  );
+
+  return lines.join("\n");
+}
+
+async function copyReport(){
+  if(!identityOK())return;
+
+  try{
+    await navigator.clipboard.writeText(reportText());
+    alert(tr("copied"));
+  }catch(e){
+    const area=document.createElement("textarea");
+    area.value=reportText();
+    area.style.position="fixed";
+    area.style.left="-9999px";
+    document.body.appendChild(area);
+    area.select();
+
+    const ok=document.execCommand("copy");
+    area.remove();
+
+    if(ok)alert(tr("copied"));
+    else alert("복사할 수 없습니다. 결과 화면을 캡처하세요.");
+  }
+}
+
+/* =====================================
+   12. 이동 및 초기화
+===================================== */
+
+function backMap(){
+  tick();
+  state.mode="map";
+  lastTick=null;
+  save();
+
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+
+  render();
+}
+
+function goHome(){
+  tick();
+  save();
+  location.href="index.html";
+}
+
+function resetAll(){
+  if(!confirm(tr("confirm")))return;
+
+  if("speechSynthesis" in window){
+    speechSynthesis.cancel();
+  }
+
+  const lang=state.lang;
+  lastTick=null;
+  state=initial();
+  state.lang=lang;
+  restored=false;
+  save();
+  render();
+}
+
+document.getElementById("language")
+  .addEventListener("change",e=>{
+    state.lang=e.target.value;
+    save();
+    render();
+  });
+
+/* 시작 */
+
+render();
+
+</script>
+</body>
+</html>
