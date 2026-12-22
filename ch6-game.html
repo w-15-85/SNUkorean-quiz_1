@@ -1,0 +1,1537 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>6과 어휘 게임 - KOREAN QUEST</title>
+
+<style>
+:root{
+  --green:#21986b;
+  --green-dark:#14734f;
+  --blue:#3478c8;
+  --orange:#e89224;
+  --purple:#7460cb;
+  --bg:#f1f6fa;
+  --ink:#24384c;
+  --muted:#687b90;
+  --line:#d6e1eb;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,"Noto Sans KR","Malgun Gothic",sans-serif;
+  line-height:1.6;
+}
+button,select{font:inherit}
+button{
+  cursor:pointer;
+  border:0;
+  border-radius:14px;
+  padding:13px 17px;
+  font-weight:bold;
+  touch-action:manipulation;
+}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,a:focus-visible{
+  outline:3px solid #e89224;
+  outline-offset:3px;
+}
+.primary{
+  background:var(--green);
+  color:white;
+  box-shadow:0 4px var(--green-dark);
+}
+.secondary{background:#e5edf7;color:#31577e}
+.danger{background:#ffeded;color:#b34343}
+header{
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:white;
+  border-bottom:1px solid var(--line);
+  padding:12px 16px;
+}
+.header-inner{max-width:850px;margin:auto}
+.row{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.between{justify-content:space-between}
+select{
+  padding:8px;
+  background:white;
+  color:var(--ink);
+  border:1px solid var(--line);
+  border-radius:10px;
+}
+main{max-width:850px;margin:auto;padding:16px}
+.card{
+  margin:14px 0;
+  border:1px solid var(--line);
+  border-radius:22px;
+  background:white;
+  padding:22px;
+  box-shadow:0 4px 15px #24384c09;
+}
+.hero{
+  text-align:center;
+  background:linear-gradient(135deg,#e3f6e9,#e6effe);
+}
+.hero h1{font-size:clamp(28px,5vw,40px);margin:5px 0}
+h2{font-size:23px;margin:8px 0}
+h3{margin:5px 0}
+.center{text-align:center}
+.muted,small{color:var(--muted)}
+.status{
+  display:flex;
+  justify-content:space-between;
+  gap:8px;
+  flex-wrap:wrap;
+  font-weight:bold;
+  font-size:14px;
+  margin:10px 0 2px;
+}
+.game-card{
+  display:flex;
+  align-items:center;
+  gap:16px;
+  width:100%;
+  border:2px solid var(--line);
+  border-radius:18px;
+  background:white;
+  color:var(--ink);
+  padding:18px;
+  margin:12px 0;
+  text-align:left;
+}
+.game-card:hover{border-color:#83b9a3}
+.game-icon{
+  min-width:76px;
+  height:76px;
+  border-radius:17px;
+  display:grid;
+  place-items:center;
+  font-size:40px;
+}
+.basket-bg{background:#dcf5e8}
+.speed-bg{background:#fff0d8}
+.syllable-bg{background:#eee9ff}
+.game-info{flex:1}
+.game-info strong{font-size:19px}
+.game-info small{display:block;font-weight:normal}
+.game-status{
+  color:var(--green-dark);
+  font-size:12px;
+  margin-top:5px;
+}
+.bar{
+  height:12px;
+  border-radius:30px;
+  background:#e4eaf0;
+  overflow:hidden;
+}
+.bar>div{
+  height:100%;
+  border-radius:30px;
+  background:var(--green);
+  transition:width .15s linear;
+}
+.instruction{
+  background:#eaf2fc;
+  color:#2d5684;
+  padding:13px 15px;
+  border-radius:12px;
+  margin:14px 0;
+  font-size:14px;
+}
+.question{
+  min-height:145px;
+  border:2px solid #dbe9e4;
+  border-radius:18px;
+  background:#f5fbf7;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  margin:15px 0;
+  text-align:center;
+}
+.word{
+  font-size:clamp(35px,7vw,53px);
+  font-weight:bold;
+}
+.picture{
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-size:100px;
+  line-height:1.3;
+}
+.choices{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:12px;
+}
+.choice{
+  background:white;
+  border:2px solid var(--line);
+  color:var(--ink);
+  min-height:86px;
+  font-size:23px;
+}
+.choice:hover{border-color:#71bf9f;background:#f5fbf8}
+.picture-choice{
+  font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+  font-size:62px;
+  min-height:115px;
+}
+.choice.wrong{background:#ffeaea;border-color:#db7777}
+.basket{
+  background:#f5f8fb;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:12px;
+  margin-top:16px;
+}
+.basket-items{
+  display:flex;
+  gap:6px;
+  flex-wrap:wrap;
+  min-height:45px;
+  align-items:center;
+}
+.basket-items span{font-size:30px}
+.tile-area{
+  display:flex;
+  gap:9px;
+  justify-content:center;
+  flex-wrap:wrap;
+  min-height:80px;
+  padding:13px;
+  background:#f5f7fb;
+  border:2px dashed #b9cadd;
+  border-radius:15px;
+  margin:14px 0;
+}
+.tile{
+  min-width:55px;
+  min-height:56px;
+  color:var(--ink);
+  background:white;
+  border:2px solid #c8d6e4;
+  box-shadow:0 3px #c8d6e4;
+  font-size:26px;
+  padding:9px 14px;
+}
+.tile.selected{
+  background:#e4f5eb;
+  border-color:#55ac86;
+  box-shadow:0 3px #55ac86;
+}
+.tile.used{opacity:.22;box-shadow:none}
+.feedback{
+  padding:13px;
+  border-radius:12px;
+  margin:14px 0;
+  text-align:center;
+  font-weight:bold;
+  min-height:50px;
+}
+.feedback.good{background:#e1f6e9;color:#176a46}
+.feedback.bad{background:#ffeded;color:#a63838}
+.feedback.empty{background:#f4f7fa;color:var(--muted)}
+.actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin:18px 0 3px;
+}
+.actions button{flex:1}
+.stat-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:9px;
+  margin:18px 0;
+}
+.stat{
+  padding:11px 5px;
+  text-align:center;
+  background:#edf4fa;
+  border-radius:13px;
+}
+.stat strong{
+  display:block;
+  font-size:22px;
+  color:var(--green-dark);
+}
+.stat small{font-size:12px}
+.result-score{
+  font-size:54px;
+  color:var(--green);
+  font-weight:bold;
+}
+.word-review{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:10px;
+}
+.review-item{
+  background:#fff3f3;
+  border:1px solid #f0d9d9;
+  border-radius:12px;
+  text-align:center;
+  padding:10px 4px;
+}
+.review-item .emoji{font-size:38px}
+.review-item strong{display:block}
+.notice{
+  background:#fff4d8;
+  color:#7d5d1f;
+  padding:12px;
+  border-radius:12px;
+  font-size:14px;
+}
+@media(max-width:480px){
+  main{padding:11px}
+  .card{padding:16px}
+  .game-card{padding:13px;gap:12px}
+  .game-icon{font-size:33px;min-width:60px;height:65px}
+  .game-info strong{font-size:16px}
+  .picture{font-size:78px}
+  .picture-choice{font-size:50px;min-height:100px}
+  .tile{min-width:44px;font-size:23px;padding:8px}
+  .status{font-size:12px}
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="row between">
+      <strong>🌱 KOREAN QUEST · 6</strong>
+      <select id="language" aria-label="Language">
+        <option value="ko">한국어</option>
+        <option value="en">English</option>
+        <option value="vi">Tiếng Việt</option>
+        <option value="mn">Монгол</option>
+        <option value="zh">中文</option>
+      </select>
+    </div>
+
+    <div class="status">
+      <span id="headerXP">⚡ 0 XP</span>
+      <span id="headerCombo">🔥 0 COMBO</span>
+      <span id="headerTimer">⏱ 00:00</span>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<script>
+"use strict";
+
+/* ===================================
+   1. 기본 설정과 언어
+=================================== */
+
+const LANGS=["ko","en","vi","mn","zh"];
+const LANG_KEY="SNU_QUIZ_LANGUAGE";
+const SAVE_KEY="SNU_CH6_VOCAB_GAMES_V1";
+const GAME_IDS=["basket","speed","syllable"];
+
+let lang="ko";
+
+try{
+  const saved=localStorage.getItem(LANG_KEY);
+  if(LANGS.includes(saved))lang=saved;
+}catch(e){}
+
+const queryLang=new URLSearchParams(location.search).get("lang");
+
+if(LANGS.includes(queryLang))lang=queryLang;
+
+const L={
+  title:[
+    "6과 어휘 미니게임",
+    "Lesson 6 Vocabulary Games",
+    "Trò chơi từ vựng bài 6",
+    "6-р хичээлийн үгийн тоглоом",
+    "第6课词汇小游戏"
+  ],
+
+  chooseGame:[
+    "게임을 선택하세요.",
+    "Choose a game.",
+    "Hãy chọn trò chơi.",
+    "Тоглоомоо сонгоно уу.",
+    "请选择游戏。"
+  ],
+
+  basket:[
+    "장바구니 챌린지",
+    "Shopping Basket",
+    "Thử thách giỏ hàng",
+    "Сагс дүүргэх тоглоом",
+    "购物篮挑战"
+  ],
+
+  speed:[
+    "60초 스피드 퀴즈",
+    "60-Second Speed Quiz",
+    "Đố nhanh 60 giây",
+    "60 секундын асуулт",
+    "60秒极速测验"
+  ],
+
+  syllable:[
+    "음절 조합 게임",
+    "Syllable Puzzle",
+    "Ghép âm tiết",
+    "Үе эвлүүлэх тоглоом",
+    "音节组合游戏"
+  ],
+
+  basketDesc:[
+    "한국어 단어를 보고 알맞은 그림을 고르세요.",
+    "Read the Korean word and choose the matching picture.",
+    "Đọc từ tiếng Hàn và chọn hình ảnh phù hợp.",
+    "Солонгос үгийг уншаад тохирох зургийг сонгоно уу.",
+    "阅读韩语单词并选择正确的图片。"
+  ],
+
+  speedDesc:[
+    "60초 동안 그림에 맞는 한국어 어휘를 많이 고르세요.",
+    "Choose as many correct Korean words as possible in 60 seconds.",
+    "Chọn càng nhiều từ tiếng Hàn đúng càng tốt trong 60 giây.",
+    "60 секундэд аль болох олон зөв солонгос үгийг сонгоно уу.",
+    "在60秒内尽可能多地选出与图片相符的韩语单词。"
+  ],
+
+  syllableDesc:[
+    "그림을 보고 음절을 순서대로 선택하여 단어를 완성하세요.",
+    "Look at the picture and arrange the syllables to form the word.",
+    "Nhìn hình và xếp các âm tiết đúng thứ tự để tạo thành từ.",
+    "Зургийг хараад үеийг зөв дарааллаар эвлүүлнэ үү.",
+    "看图片，按正确顺序排列音节，组成单词。"
+  ],
+
+  start:["시작하기","Start","Bắt đầu","Эхлэх","开始"],
+  resume:["이어 하기","Resume","Tiếp tục","Үргэлжлүүлэх","继续"],
+  result:["결과 보기","View result","Xem kết quả","Дүн харах","查看结果"],
+  questions:["문항","Questions","Câu hỏi","Асуулт","题"],
+  unlimited:["시간 제한 없음","No time limit","Không giới hạn thời gian","Хугацааны хязгааргүй","不限时间"],
+  seconds:["초","sec","giây","сек","秒"],
+  best:["최고 점수","Best score","Điểm cao nhất","Дээд оноо","最高分"],
+  correct:["정답입니다!","Correct!","Chính xác!","Зөв байна!","回答正确！"],
+  wrong:["다시 생각해 보세요.","Try again.","Hãy thử lại.","Дахин оролдоорой.","请再试一次。"],
+  correctAnswer:["정답","Correct answer","Đáp án đúng","Зөв хариулт","正确答案"],
+  basketLabel:["나의 장바구니","My basket","Giỏ hàng của tôi","Миний сагс","我的购物篮"],
+  check:["정답 확인","Check answer","Kiểm tra","Шалгах","检查答案"],
+  clear:["지우기","Clear","Xóa","Арилгах","清空"],
+  undo:["한 글자 지우기","Remove last","Xóa âm tiết cuối","Сүүлийн үеийг арилгах","删除最后一项"],
+  menu:["게임 선택","Game menu","Chọn trò chơi","Тоглоом сонгох","游戏菜单"],
+  home:["전체 단원","All lessons","Tất cả bài học","Бүх хичээл","全部课程"],
+  restart:["다시 시작","Play again","Chơi lại","Дахин тоглох","再玩一次"],
+  finished:["게임 완료!","Game completed!","Hoàn thành!","Тоглоом дууслаа!","游戏完成！"],
+  score:["점수","Score","Điểm","Оноо","得分"],
+  correctCount:["정답 수","Correct answers","Số câu đúng","Зөв хариултын тоо","正确题数"],
+  accuracy:["정답률","Accuracy","Tỷ lệ đúng","Зөв хариултын хувь","正确率"],
+  time:["풀이 시간","Time spent","Thời gian","Зарцуулсан хугацаа","答题时间"],
+  remaining:["남은 시간","Time left","Thời gian còn lại","Үлдсэн хугацаа","剩余时间"],
+  combo:["최고 연속 정답","Best streak","Chuỗi đúng dài nhất","Дараалсан зөв хариулт","最高连击"],
+  mistakes:["복습할 어휘","Words to review","Từ cần ôn tập","Давтах үгс","需要复习的词汇"],
+  perfect:["틀린 어휘가 없어요!","No mistakes!","Không có từ sai!","Алдаатай үг байхгүй!","所有单词均正确！"],
+  enter:["음절을 모두 선택하세요.","Complete the word first.","Hãy ghép đủ âm tiết.","Үгээ бүрэн эвлүүлнэ үү.","请先完成单词。"],
+  paused:["게임을 나가면 진행 상황이 저장됩니다.","Progress is saved when you leave.","Tiến độ được lưu khi bạn rời trò chơi.","Гарахад явц хадгалагдана.","退出时会保存进度。"],
+  storage:["자동 저장을 사용할 수 없습니다.","Automatic saving is unavailable.","Không thể tự động lưu.","Автоматаар хадгалах боломжгүй.","无法自动保存。"],
+  begin:["문제를 풀어 보세요.","Answer the question.","Hãy trả lời câu hỏi.","Асуултад хариулна уу.","请回答问题。"]
+};
+
+function tr(k){
+  return L[k][LANGS.indexOf(lang)]||L[k][0];
+}
+
+function esc(v){
+  return String(v??"").replace(/[&<>"']/g,c=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
+  })[c]);
+}
+
+/* ===================================
+   2. 6과 어휘 데이터
+
+   그림의 의미가 비교적 명확한 어휘 사용.
+   비슷한 음식 그림의 혼동을 방지하기 위해
+   명확하게 구별되는 어휘를 우선 선정.
+=================================== */
+
+const WORDS=[
+  {word:"사과",pic:"🍎"},
+  {word:"딸기",pic:"🍓"},
+  {word:"수박",pic:"🍉"},
+  {word:"피자",pic:"🍕"},
+  {word:"햄버거",pic:"🍔"},
+  {word:"샌드위치",pic:"🥪"},
+  {word:"스파게티",pic:"🍝"},
+  {word:"빵",pic:"🍞"},
+  {word:"아이스크림",pic:"🍦"},
+  {word:"커피",pic:"☕"},
+  {word:"케이크",pic:"🍰"},
+  {word:"키위",pic:"🥝"},
+  {word:"파인애플",pic:"🍍"}
+];
+
+const IDS=WORDS.map((_,i)=>i);
+const SYLLABLE_IDS=IDS.filter(i=>
+  Array.from(WORDS[i].word).length>=2
+);
+
+const INFO={
+  basket:{icon:"🛒",bg:"basket-bg",limit:10,desc:"basketDesc"},
+  speed:{icon:"⚡",bg:"speed-bg",limit:null,desc:"speedDesc"},
+  syllable:{icon:"🧩",bg:"syllable-bg",limit:10,desc:"syllableDesc"}
+};
+
+function shuffle(values){
+  const a=[...values];
+
+  for(let i=a.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+
+  return a;
+}
+
+/* ===================================
+   3. 게임 진행 상태 저장
+=================================== */
+
+const initial=()=>({
+  screen:"menu",
+  games:{},
+  best:{basket:0,speed:0,syllable:0}
+});
+
+let state=initial();
+let storageOK=true;
+
+try{
+  const raw=localStorage.getItem(SAVE_KEY);
+
+  if(raw){
+    const saved=JSON.parse(raw);
+
+    if(saved&&saved.games&&saved.best&&
+      ["menu",...GAME_IDS].includes(saved.screen)){
+      state={...initial(),...saved};
+    }
+  }
+}catch(e){
+  storageOK=false;
+}
+
+if(state.screen!=="menu"&&!state.games[state.screen]){
+  state.screen="menu";
+}
+
+function save(){
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+    localStorage.setItem(LANG_KEY,lang);
+    storageOK=true;
+  }catch(e){
+    storageOK=false;
+  }
+}
+
+function active(){
+  return state.screen==="menu"?
+    null:state.games[state.screen]||null;
+}
+
+function newRun(mode){
+  const deck=shuffle(
+    mode==="syllable"?SYLLABLE_IDS:IDS
+  );
+
+  return {
+    mode,
+    deck:mode==="speed"?deck:deck.slice(0,10),
+    cursor:0,
+    q:null,
+    elapsed:0,
+    score:0,
+    attempts:0,
+    right:0,
+    combo:0,
+    maxCombo:0,
+    wrongWords:{},
+    collected:[],
+    feedback:null,
+    done:false
+  };
+}
+
+/* ===================================
+   4. 무작위 문항 생성
+=================================== */
+
+function makeQuestion(r){
+
+  if(r.cursor>=r.deck.length){
+
+    if(r.mode!=="speed"){
+      finish(r);
+      return;
+    }
+
+    const previous=r.q?r.q.id:-1;
+    r.deck=shuffle(IDS);
+
+    if(r.deck[0]===previous){
+      [r.deck[0],r.deck[1]]=[r.deck[1],r.deck[0]];
+    }
+
+    r.cursor=0;
+  }
+
+  const id=r.deck[r.cursor++];
+  const word=WORDS[id].word;
+
+  r.q={
+    id,
+    options:shuffle([
+      id,
+      ...shuffle(IDS.filter(i=>i!==id)).slice(0,3)
+    ]),
+    tried:[],
+    tiles:[],
+    selected:[]
+  };
+
+  if(r.mode==="syllable"){
+
+    const letters=Array.from(word);
+
+    const allLetters=[...new Set(
+      WORDS.flatMap(item=>Array.from(item.word))
+    )];
+
+    /* 오답 음절도 6과 어휘에서만 추출 */
+    const distractors=shuffle(
+      allLetters.filter(ch=>!letters.includes(ch))
+    ).slice(0,2);
+
+    let tiles=shuffle([...letters,...distractors]);
+
+    /* 정답 순서가 그대로 나오지 않도록 조정 */
+    if(tiles.slice(0,letters.length).join("")===word){
+      const last=tiles.length-1;
+      [tiles[0],tiles[last]]=[tiles[last],tiles[0]];
+    }
+
+    r.q.tiles=tiles;
+  }
+}
+
+/* ===================================
+   5. 플레이 시간 측정
+
+   브라우저 최소화 및 다른 탭 이동 시 정지.
+   앱을 나갔다가 다시 열어도 이전 시간 복원.
+=================================== */
+
+let stamp=null;
+let lastSave=0;
+
+function canRun(){
+  const r=active();
+
+  return !!r&&!r.done&&
+    !document.hidden&&document.hasFocus();
+}
+
+function syncClock(){
+  stamp=canRun()?performance.now():null;
+}
+
+function tick(){
+
+  const now=performance.now();
+  const r=active();
+
+  if(r&&!r.done&&stamp!==null){
+
+    /* 장기간 백그라운드 정체 시간 제외 */
+    const dt=Math.min(2000,Math.max(0,now-stamp));
+    r.elapsed+=dt;
+
+    if(r.mode==="speed"&&r.elapsed>=60000){
+
+      r.elapsed=60000;
+      finish(r);
+      stamp=null;
+      render();
+      return;
+    }
+  }
+
+  stamp=canRun()?now:null;
+
+  updateClock();
+
+  if(now-lastSave>=1000&&r&&!r.done){
+    save();
+    lastSave=now;
+  }
+}
+
+function fmt(ms){
+  const s=Math.floor(ms/1000);
+  const m=Math.floor(s/60);
+  return String(m).padStart(2,"0")+":"+
+    String(s%60).padStart(2,"0");
+}
+
+function updateClock(){
+  const r=active();
+
+  let time=0;
+
+  if(r){
+    time=r.mode==="speed"&&!r.done?
+      Math.max(0,60000-r.elapsed):
+      r.elapsed;
+  }
+
+  document.getElementById("headerTimer").textContent=
+    "⏱ "+fmt(
+      r&&r.mode==="speed"&&!r.done?
+      Math.ceil(time/1000)*1000:time
+    );
+
+  const timer=document.getElementById("gameTimer");
+
+  if(timer){
+    timer.textContent=fmt(
+      r&&r.mode==="speed"&&!r.done?
+      Math.ceil(time/1000)*1000:time
+    );
+  }
+
+  const progress=document.getElementById("gameProgress");
+
+  if(progress&&r&&r.mode==="speed"){
+    const ratio=Math.max(0,(60000-r.elapsed)/60000);
+    progress.style.width=ratio*100+"%";
+
+    progress.style.background=
+      ratio<=.2?"#d94d4d":ratio<=.5?"#e89224":"#21986b";
+  }
+}
+
+setInterval(tick,200);
+
+function lifecycle(){
+  tick();
+  save();
+  syncClock();
+}
+
+document.addEventListener("visibilitychange",lifecycle);
+window.addEventListener("blur",lifecycle);
+window.addEventListener("focus",lifecycle);
+
+window.addEventListener("pagehide",()=>{
+  tick();
+  stamp=null;
+  save();
+});
+
+window.addEventListener("pageshow",()=>{
+  syncClock();
+  updateClock();
+});
+
+/* ===================================
+   6. 게임 시작 및 재개
+=================================== */
+
+function openGame(mode){
+
+  tick();
+
+  if(!GAME_IDS.includes(mode))return;
+
+  state.screen=mode;
+
+  if(!state.games[mode]){
+    state.games[mode]=newRun(mode);
+    makeQuestion(state.games[mode]);
+  }
+
+  stamp=null;
+  save();
+  render();
+}
+
+function restartGame(mode){
+
+  tick();
+
+  state.screen=mode;
+  state.games[mode]=newRun(mode);
+
+  makeQuestion(state.games[mode]);
+
+  stamp=null;
+  save();
+  render();
+}
+
+function goMenu(){
+  tick();
+  state.screen="menu";
+  stamp=null;
+  save();
+  render();
+}
+
+function goHome(){
+  tick();
+  save();
+  location.href="index.html";
+}
+
+/* ===================================
+   7. 채점 및 점수
+=================================== */
+
+function scoreAnswer(r,correct){
+
+  r.attempts++;
+
+  if(correct){
+
+    r.right++;
+    r.combo++;
+    r.maxCombo=Math.max(r.maxCombo,r.combo);
+    r.score+=10;
+
+    const bonus=r.combo%5===0?5:0;
+    r.score+=bonus;
+
+    r.feedback={
+      good:true,
+      bonus,
+      answer:WORDS[r.q.id].word
+    };
+
+  }else{
+
+    r.combo=0;
+
+    r.wrongWords[r.q.id]=
+      (r.wrongWords[r.q.id]||0)+1;
+
+    r.feedback={
+      good:false,
+      bonus:0,
+      answer:WORDS[r.q.id].word
+    };
+  }
+}
+
+function choose(i){
+
+  tick();
+
+  const r=active();
+
+  if(!r||r.done||
+    !r.q.options.includes(i)||
+    r.q.tried.includes(i))return;
+
+  if(r.mode==="basket"){
+
+    const correct=i===r.q.id;
+
+    scoreAnswer(r,correct);
+
+    if(correct){
+
+      r.collected.push(r.q.id);
+
+      if(r.right>=10)finish(r);
+      else makeQuestion(r);
+
+    }else{
+
+      /* 틀린 그림은 해당 문항에서 다시 선택할 수 없음 */
+      r.q.tried.push(i);
+    }
+
+  }else if(r.mode==="speed"){
+
+    scoreAnswer(r,i===r.q.id);
+
+    /* 시간제 게임은 정답과 오답 모두 다음 문제로 이동 */
+    makeQuestion(r);
+  }
+
+  save();
+  render();
+}
+
+/* ===================================
+   8. 음절 조합 기능
+=================================== */
+
+function addTile(i){
+
+  tick();
+
+  const r=active();
+
+  if(!r||r.done||r.mode!=="syllable")return;
+
+  const q=r.q;
+  const length=Array.from(WORDS[q.id].word).length;
+
+  if(q.selected.includes(i)||
+    i<0||i>=q.tiles.length||
+    q.selected.length>=length)return;
+
+  q.selected.push(i);
+
+  save();
+  render();
+}
+
+function removeTile(position){
+
+  const r=active();
+
+  if(!r||r.done||r.mode!=="syllable")return;
+
+  r.q.selected.splice(position,1);
+
+  save();
+  render();
+}
+
+function undoTile(){
+
+  const r=active();
+
+  if(!r||r.done||r.mode!=="syllable")return;
+
+  r.q.selected.pop();
+  save();
+  render();
+}
+
+function clearTiles(){
+
+  const r=active();
+
+  if(!r||r.done||r.mode!=="syllable")return;
+
+  r.q.selected=[];
+  save();
+  render();
+}
+
+function checkTiles(){
+
+  tick();
+
+  const r=active();
+
+  if(!r||r.done||r.mode!=="syllable")return;
+
+  const q=r.q;
+  const answer=WORDS[q.id].word;
+
+  if(q.selected.length!==Array.from(answer).length){
+    alert(tr("enter"));
+    return;
+  }
+
+  const chosen=q.selected.map(i=>q.tiles[i]).join("");
+  const correct=chosen===answer;
+
+  scoreAnswer(r,correct);
+
+  if(correct){
+
+    if(r.right>=10)finish(r);
+    else makeQuestion(r);
+
+  }else{
+
+    q.selected=[];
+  }
+
+  save();
+  render();
+}
+
+/* ===================================
+   9. 게임 종료 및 최고 점수 저장
+=================================== */
+
+function finish(r){
+
+  if(r.done)return;
+
+  r.done=true;
+
+  state.best[r.mode]=Math.max(
+    state.best[r.mode]||0,
+    r.score
+  );
+
+  stamp=null;
+  save();
+}
+
+function accuracy(r){
+  return r.attempts?
+    Math.round(r.right/r.attempts*100):0;
+}
+
+function stars(r){
+  if(r.attempts===0)return 0;
+
+  const percent=accuracy(r);
+
+  return percent>=95?3:percent>=80?2:1;
+}
+
+/* ===================================
+   10. 화면 공통 구성
+=================================== */
+
+const app=document.getElementById("app");
+
+function btn(label,action,cls="secondary",disabled=false){
+
+  return `<button class="${cls}"
+    onclick="${action}" ${disabled?"disabled":""}>
+    ${esc(label)}
+  </button>`;
+}
+
+function instruction(key){
+
+  return `<div class="instruction">
+    <strong>${esc(L[key][0])}</strong>
+    ${lang!=="ko"?`<div>${esc(tr(key))}</div>`:""}
+  </div>`;
+}
+
+function render(){
+
+  /* 화면을 다시 그리기 전 경과 시간을 유지 */
+  const now=performance.now();
+
+  if(stamp!==null){
+    const r=active();
+
+    if(r&&!r.done){
+      r.elapsed+=Math.min(2000,Math.max(0,now-stamp));
+      if(r.mode==="speed"&&r.elapsed>=60000){
+        r.elapsed=60000;
+        finish(r);
+      }
+    }
+  }
+
+  stamp=null;
+
+  document.getElementById("language").value=lang;
+
+  const r=active();
+
+  if(!r)renderMenu();
+  else if(r.done)renderResult(r);
+  else renderGame(r);
+
+  document.getElementById("headerXP").textContent=
+    "⚡ "+(r?r.score:0)+" XP";
+
+  document.getElementById("headerCombo").textContent=
+    "🔥 "+(r?r.combo:0)+" COMBO";
+
+  updateClock();
+  save();
+  syncClock();
+}
+
+/* ===================================
+   11. 게임 선택 화면
+=================================== */
+
+function renderMenu(){
+
+  app.innerHTML=`
+
+    ${!storageOK?
+      `<div class="notice">${esc(tr("storage"))}</div>`:""}
+
+    <section class="card hero">
+      <div style="font-size:65px">🛒 🍎 🧩</div>
+      <small>SEOUL NATIONAL UNIVERSITY KOREAN 1A</small>
+      <h1>얼마예요?</h1>
+      <h2>${esc(tr("title"))}</h2>
+      <p>K-MARKET</p>
+    </section>
+
+    <section class="card">
+
+      <h2>${esc(tr("chooseGame"))}</h2>
+
+      ${GAME_IDS.map(mode=>{
+
+        const item=INFO[mode];
+        const previous=state.games[mode];
+
+        const label=previous?
+          previous.done?tr("result"):tr("resume"):
+          tr("start");
+
+        return `
+          <button class="game-card"
+            onclick="openGame('${mode}')">
+
+            <span class="game-icon ${item.bg}">
+              ${item.icon}
+            </span>
+
+            <span class="game-info">
+
+              <strong>${esc(tr(mode))}</strong>
+
+              ${lang!=="ko"?
+                `<small>${esc(L[mode][0])}</small>`:""}
+
+              <small>${esc(tr(item.desc))}</small>
+
+              <small>
+                ${mode==="speed"?
+                  "60 "+tr("seconds"):
+                  "10 "+tr("questions")+" · "+tr("unlimited")}
+              </small>
+
+              <small>
+                🏆 ${esc(tr("best"))}:
+                ${state.best[mode]||0} XP
+              </small>
+
+              <span class="game-status">
+                ▶ ${esc(label)}
+              </span>
+
+            </span>
+
+          </button>
+        `;
+      }).join("")}
+
+    </section>
+
+    <div class="actions">
+      ${btn("⌂ "+tr("home"),"goHome()")}
+    </div>
+  `;
+}
+
+/* ===================================
+   12. 피드백
+=================================== */
+
+function feedbackHTML(r){
+
+  if(!r.feedback){
+    return `<div class="feedback empty">
+      ${esc(tr("begin"))}
+    </div>`;
+  }
+
+  const f=r.feedback;
+
+  if(f.good){
+
+    return `<div class="feedback good">
+      ✓ ${esc(tr("correct"))} +10 XP
+      ${f.bonus?" 🔥 +"+f.bonus+" XP":""}
+    </div>`;
+  }
+
+  return `<div class="feedback bad">
+    ${esc(tr("wrong"))}
+    ${r.mode==="speed"?
+      `<br>${esc(tr("correctAnswer"))}: ${esc(f.answer)}`:""}
+  </div>`;
+}
+
+/* ===================================
+   13. 장바구니 게임 화면
+=================================== */
+
+function basketHTML(r){
+
+  const q=r.q;
+
+  return `
+
+    ${instruction("basketDesc")}
+
+    <div class="question">
+      <div class="word">${esc(WORDS[q.id].word)}</div>
+    </div>
+
+    <div class="choices">
+
+      ${q.options.map((id,index)=>`
+        <button
+          class="choice picture-choice
+            ${q.tried.includes(id)?"wrong":""}"
+          onclick="choose(${id})"
+          aria-label="${index+1}"
+          ${q.tried.includes(id)?"disabled":""}>
+          ${WORDS[id].pic}
+        </button>
+      `).join("")}
+
+    </div>
+
+    ${feedbackHTML(r)}
+
+    <div class="basket">
+
+      <div class="row between">
+        <strong>🛒 ${esc(tr("basketLabel"))}</strong>
+        <strong>${r.collected.length} / 10</strong>
+      </div>
+
+      <div class="basket-items">
+        ${r.collected.map(id=>`
+          <span>${WORDS[id].pic}</span>
+        `).join("")}
+      </div>
+
+    </div>
+  `;
+}
+
+/* ===================================
+   14. 60초 스피드 퀴즈 화면
+=================================== */
+
+function speedHTML(r){
+
+  const q=r.q;
+
+  return `
+
+    ${instruction("speedDesc")}
+
+    <div class="question">
+      <div class="picture">${WORDS[q.id].pic}</div>
+    </div>
+
+    <div class="choices">
+      ${q.options.map(id=>`
+        <button class="choice"
+          onclick="choose(${id})">
+          ${esc(WORDS[id].word)}
+        </button>
+      `).join("")}
+    </div>
+
+    ${feedbackHTML(r)}
+
+    <div class="stat-grid">
+
+      <div class="stat">
+        <small>${esc(tr("correctCount"))}</small>
+        <strong>${r.right}</strong>
+      </div>
+
+      <div class="stat">
+        <small>${esc(tr("accuracy"))}</small>
+        <strong>${accuracy(r)}%</strong>
+      </div>
+
+      <div class="stat">
+        <small>${esc(tr("score"))}</small>
+        <strong>${r.score}</strong>
+      </div>
+
+    </div>
+  `;
+}
+
+/* ===================================
+   15. 음절 조합 게임 화면
+=================================== */
+
+function syllableHTML(r){
+
+  const q=r.q;
+  const length=Array.from(WORDS[q.id].word).length;
+
+  return `
+
+    ${instruction("syllableDesc")}
+
+    <div class="question">
+      <div class="picture">${WORDS[q.id].pic}</div>
+      <small>${q.selected.length} / ${length}</small>
+    </div>
+
+    <div class="tile-area">
+
+      ${q.selected.map((id,pos)=>`
+        <button class="tile selected"
+          onclick="removeTile(${pos})">
+          ${esc(q.tiles[id])}
+        </button>
+      `).join("")}
+
+      ${Array.from({
+        length:length-q.selected.length
+      },()=>`
+        <span class="tile"
+          style="opacity:.4;box-shadow:none">＿</span>
+      `).join("")}
+
+    </div>
+
+    <div class="row"
+      style="justify-content:center;margin:20px 0">
+
+      ${q.tiles.map((letter,i)=>`
+        <button class="tile
+          ${q.selected.includes(i)?"used":""}"
+          onclick="addTile(${i})"
+          ${q.selected.includes(i)||
+            q.selected.length>=length?"disabled":""}>
+          ${esc(letter)}
+        </button>
+      `).join("")}
+
+    </div>
+
+    <div class="actions">
+
+      ${btn("↶ "+tr("undo"),"undoTile()",
+        "secondary",q.selected.length===0)}
+
+      ${btn(tr("clear"),"clearTiles()",
+        "secondary",q.selected.length===0)}
+
+      ${btn(tr("check"),"checkTiles()",
+        "primary",q.selected.length!==length)}
+
+    </div>
+
+    ${feedbackHTML(r)}
+  `;
+}
+
+/* ===================================
+   16. 게임 공통 화면
+=================================== */
+
+function renderGame(r){
+
+  const item=INFO[r.mode];
+
+  const progress=r.mode==="speed"?
+    Math.max(0,60000-r.elapsed)/60000*100:
+    r.right/10*100;
+
+  let content="";
+
+  if(r.mode==="basket")content=basketHTML(r);
+  if(r.mode==="speed")content=speedHTML(r);
+  if(r.mode==="syllable")content=syllableHTML(r);
+
+  app.innerHTML=`
+
+    ${!storageOK?
+      `<div class="notice">${esc(tr("storage"))}</div>`:""}
+
+    <section class="card">
+
+      <div class="row between">
+
+        <strong>${item.icon} ${esc(tr(r.mode))}</strong>
+
+        <strong>
+          ${r.mode==="speed"?
+            esc(tr("remaining")):
+            Math.min(10,r.right+1)+" / 10"}
+        </strong>
+
+      </div>
+
+      <p class="muted">
+        ⏱ ${esc(tr(r.mode==="speed"?"remaining":"time"))}
+        <strong id="gameTimer">00:00</strong>
+      </p>
+
+      <div class="bar">
+        <div id="gameProgress"
+          style="width:${progress}%"></div>
+      </div>
+
+      ${content}
+
+      <div class="actions">
+        ${btn("☰ "+tr("menu"),"goMenu()")}
+      </div>
+
+      <small>${esc(tr("paused"))}</small>
+
+    </section>
+  `;
+}
+
+/* ===================================
+   17. 최종 게임 결과 화면
+=================================== */
+
+function renderResult(r){
+
+  const starCount=stars(r);
+
+  const errors=Object.entries(r.wrongWords)
+    .sort((a,b)=>b[1]-a[1]);
+
+  app.innerHTML=`
+
+    <section class="card hero">
+
+      <div style="font-size:70px">🏆</div>
+
+      <h2>${esc(tr("finished"))}</h2>
+      <p>${esc(tr(r.mode))}</p>
+
+      <div style="font-size:37px;color:#e5a42a">
+        ${"★".repeat(starCount)}${"☆".repeat(3-starCount)}
+      </div>
+
+      <div class="result-score">${r.score} XP</div>
+
+      <p>🏆 ${esc(tr("best"))}:
+        ${state.best[r.mode]} XP</p>
+
+    </section>
+
+    <section class="card">
+
+      <div class="stat-grid">
+
+        <div class="stat">
+          <small>${esc(tr("correctCount"))}</small>
+          <strong>${r.right}</strong>
+        </div>
+
+        <div class="stat">
+          <small>${esc(tr("accuracy"))}</small>
+          <strong>${accuracy(r)}%</strong>
+        </div>
+
+        <div class="stat">
+          <small>${esc(tr("time"))}</small>
+          <strong>${fmt(r.elapsed)}</strong>
+        </div>
+
+      </div>
+
+      <p>
+        🔥 ${esc(tr("combo"))}:
+        <strong>${r.maxCombo}</strong>
+      </p>
+
+    </section>
+
+    <section class="card">
+
+      <h3>📝 ${esc(tr("mistakes"))}</h3>
+
+      ${errors.length?`
+
+        <div class="word-review">
+          ${errors.map(([id,count])=>`
+            <div class="review-item">
+              <div class="emoji">${WORDS[id].pic}</div>
+              <strong>${esc(WORDS[id].word)}</strong>
+              <small>✗ ${count}</small>
+            </div>
+          `).join("")}
+        </div>
+
+      `:`
+
+        <div class="feedback good">
+          ${esc(tr("perfect"))}
+        </div>
+
+      `}
+
+      <div class="actions">
+        ${btn("🔁 "+tr("restart"),
+          "restartGame('"+r.mode+"')","primary")}
+
+        ${btn(tr("menu"),"goMenu()")}
+
+        ${btn(tr("home"),"goHome()")}
+      </div>
+
+    </section>
+  `;
+}
+
+/* ===================================
+   18. 언어 선택과 최초 실행
+=================================== */
+
+document.getElementById("language")
+  .addEventListener("change",e=>{
+
+    tick();
+    lang=e.target.value;
+    save();
+    render();
+
+    /* 새로고침할 때 변경한 언어를 유지 */
+    const url=new URL(location.href);
+    url.searchParams.set("lang",lang);
+
+    try{
+      history.replaceState(null,"",url);
+    }catch(e){}
+  });
+
+render();
+
+</script>
+
+</body>
+</html>
