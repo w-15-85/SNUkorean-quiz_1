@@ -4,1657 +4,750 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>서울대 한국어 1 - 복습 퀴즈</title>
+<title>서울대 한국어 1 - KOREAN QUEST</title>
 
 <style>
-
-/* =========================================
-   1. 기본 테마
-========================================= */
-
 :root{
-  --primary:#2563eb;
-  --primary-dark:#1e40af;
-  --primary-light:#eff6ff;
-
-  --review:#0f766e;
-  --review-light:#f0fdfa;
-
-  --background:#f1f5f9;
-  --white:#ffffff;
-  --text:#1e293b;
+  --blue:#2563eb;
+  --navy:#1e3a8a;
+  --green:#19865d;
+  --teal:#0f766e;
+  --bg:#f1f5f9;
+  --ink:#1e293b;
   --muted:#64748b;
-  --border:#dbe3ed;
-
-  --success:#15803d;
-  --success-light:#dcfce7;
+  --line:#dbe3ed;
 }
-
-*{
-  box-sizing:border-box;
-}
-
-html{
-  scroll-behavior:smooth;
-}
-
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
   margin:0;
-  background:var(--background);
-  color:var(--text);
-
-  font-family:
-    "Noto Sans KR",
-    "Malgun Gothic",
-    Arial,
-    sans-serif;
-
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Noto Sans KR","Malgun Gothic",Arial,sans-serif;
   line-height:1.6;
 }
-
-button,a{
-  -webkit-tap-highlight-color:transparent;
-}
-
+button,select{font:inherit}
 .container{
-  max-width:1000px;
-  margin:0 auto;
+  max-width:1100px;
+  margin:auto;
   padding:20px;
 }
-
-/* =========================================
-   2. 상단 헤더
-========================================= */
-
 .header{
-  background:linear-gradient(
-    135deg,
-    #1e3a8a,
-    #2563eb,
-    #60a5fa
-  );
-
+  background:linear-gradient(135deg,#1e3a8a,#2563eb,#60a5fa);
   color:white;
-  border-radius:22px;
-  padding:40px 20px;
+  border-radius:24px;
+  padding:24px 20px 36px;
   text-align:center;
-  box-shadow:0 6px 20px #1e40af20;
 }
-
-.header-label{
-  display:inline-block;
-  padding:5px 16px;
-  border:1px solid #ffffff80;
-  border-radius:30px;
-  background:#ffffff15;
-
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:1.5px;
+.language-row{
+  display:flex;
+  justify-content:flex-end;
 }
-
+select{
+  border:1px solid #dbe3ed;
+  border-radius:10px;
+  padding:9px 12px;
+  background:white;
+  color:#1e293b;
+}
 .header h1{
-  margin:15px 0 4px;
-  font-size:clamp(30px,6vw,44px);
-  letter-spacing:-1px;
+  font-size:clamp(30px,6vw,46px);
+  margin:12px 0 0;
 }
-
 .header h2{
-  margin:4px 0 12px;
-  font-size:22px;
-  font-weight:500;
+  font-size:clamp(17px,3vw,23px);
+  margin:8px 0;
 }
-
-.header p{
-  color:#dbeafe;
-  margin:3px 0;
-  font-size:14px;
-}
-
-.header-summary{
+.header p{color:#dbeafe;margin:5px}
+.summary{
   display:flex;
   justify-content:center;
-  flex-wrap:wrap;
   gap:10px;
-  margin-top:22px;
+  flex-wrap:wrap;
+  margin-top:20px;
 }
-
-.summary-item{
-  padding:8px 18px;
-  border-radius:10px;
-  background:#ffffff20;
+.summary div{
+  background:#ffffff22;
+  border-radius:12px;
+  padding:10px 18px;
   font-size:13px;
 }
-
-.summary-item strong{
+.summary strong{
   display:block;
-  color:white;
-  font-size:20px;
+  font-size:23px;
 }
-
-/* =========================================
-   3. 빠른 이동 메뉴
-========================================= */
-
-.navigation{
+nav{
   display:grid;
   grid-template-columns:repeat(3,1fr);
   gap:10px;
   margin:18px 0;
 }
-
-.nav-button{
-  display:block;
-  background:white;
-  border:1px solid var(--border);
+nav a{
+  padding:13px 8px;
+  border:1px solid var(--line);
   border-radius:12px;
-  padding:14px 8px;
-
-  text-align:center;
-  text-decoration:none;
-  color:var(--primary-dark);
-  font-weight:bold;
-
-  transition:.2s;
-}
-
-.nav-button:hover{
-  background:var(--primary-light);
-  border-color:#93c5fd;
-  transform:translateY(-2px);
-}
-
-.nav-button small{
-  display:block;
-  font-size:11px;
-  color:var(--muted);
-  font-weight:normal;
-}
-
-/* =========================================
-   4. 학습 안내
-========================================= */
-
-.guide{
-  margin:18px 0 25px;
-  padding:20px;
   background:white;
-  border:1px solid var(--border);
-  border-radius:16px;
-}
-
-.guide-title{
-  margin:0 0 10px;
-  color:var(--primary-dark);
-  font-size:17px;
+  color:var(--navy);
+  text-decoration:none;
+  text-align:center;
   font-weight:bold;
 }
-
-.guide p{
-  margin:5px 0;
+.card{
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:20px;
+  margin:15px 0;
+}
+.guide p{margin:5px 0}
+.translation{
+  color:var(--muted);
   font-size:14px;
 }
-
-.translation{
+.flow{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  margin:18px 0;
+}
+.flow span{
+  flex:1;
+  padding:10px;
+  border-radius:9px;
+  background:#eff6ff;
+  color:var(--navy);
+  text-align:center;
+  font-weight:bold;
+}
+.flow .review-flow{
+  background:#ccfbf1;
+  color:var(--teal);
+}
+.legend{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
   font-size:13px;
   color:var(--muted);
 }
-
-.learning-flow{
+.section-title{
   display:flex;
   align-items:center;
-  justify-content:center;
-  gap:8px;
-  margin:18px 0 8px;
+  gap:12px;
+  margin-top:30px;
 }
-
-.flow-chapter{
-  flex:1;
-  padding:10px 5px;
-  border-radius:8px;
-  background:var(--primary-light);
-  color:var(--primary-dark);
-
-  text-align:center;
-  font-size:14px;
-  font-weight:bold;
-}
-
-.flow-review{
-  background:var(--review-light);
-  color:var(--review);
-}
-
-.flow-arrow{
-  color:#94a3b8;
-  font-weight:bold;
-}
-
-.status-guide{
-  display:flex;
-  justify-content:center;
-  flex-wrap:wrap;
-  gap:18px;
-  margin-top:20px;
-  padding-top:15px;
-  border-top:1px solid var(--border);
-  font-size:12px;
-  color:var(--muted);
-}
-
-.status-dot{
-  display:inline-block;
-  width:9px;
-  height:9px;
-  border-radius:50%;
-  margin-right:4px;
-}
-
-.dot-ready{
-  background:#22c55e;
-}
-
-.dot-waiting{
-  background:#94a3b8;
-}
-
-/* =========================================
-   5. 영역 제목
-========================================= */
-
-.book-section{
-  scroll-margin-top:20px;
-  margin-bottom:35px;
-}
-
-.section-heading{
-  display:flex;
-  align-items:center;
-  gap:13px;
-  margin:28px 0 16px;
-}
-
 .section-icon{
-  width:52px;
-  height:52px;
-  flex-shrink:0;
-
-  background:var(--primary);
+  padding:12px;
+  min-width:52px;
+  text-align:center;
   color:white;
+  background:var(--blue);
   border-radius:13px;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  font-size:22px;
   font-weight:bold;
+  font-size:20px;
 }
-
-.section-icon.book-b{
-  background:#4338ca;
-}
-
-.section-heading h2{
+.section-title h2{
   margin:0;
-  color:var(--primary-dark);
+  color:var(--navy);
   font-size:25px;
 }
-
-.section-heading p{
-  margin:0;
-  color:var(--muted);
-  font-size:13px;
+.section-title p{margin:0;color:var(--muted)}
+.group{
+  margin:14px 0;
+  padding:17px;
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
 }
-
-/* =========================================
-   6. 한글 배우기 카드
-========================================= */
-
+.group h3{margin:0 0 12px;font-size:16px}
+.unit-grid{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:12px;
+}
+.unit{
+  border:1px solid #bfdbfe;
+  background:#f5f9ff;
+  border-radius:14px;
+  padding:15px;
+  display:flex;
+  flex-direction:column;
+}
+.unit.review{
+  border-color:#99f6e4;
+  background:#f0fdfa;
+}
+.unit-number{
+  font-size:26px;
+  font-weight:bold;
+  color:var(--navy);
+}
+.unit.review .unit-number{color:var(--teal)}
+.unit-title{
+  font-weight:bold;
+  font-size:14px;
+  min-height:24px;
+}
+.unit-subtitle{
+  color:var(--muted);
+  font-size:12px;
+  margin:3px 0 12px;
+}
+.unit-actions{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:9px;
+  margin-top:auto;
+}
+.quiz-link{
+  display:block;
+  border-radius:11px;
+  padding:11px 9px;
+  text-align:center;
+  text-decoration:none;
+  font-weight:bold;
+  color:white;
+  background:var(--blue);
+  border:1px solid transparent;
+}
+.quiz-link.game{background:var(--green)}
+.quiz-link.review-link{background:var(--teal)}
+.quiz-link .status{
+  display:block;
+  font-size:11px;
+  font-weight:normal;
+  margin-top:3px;
+}
+.quiz-link.available:hover{
+  filter:brightness(.93);
+  transform:translateY(-1px);
+}
+.quiz-link[aria-disabled="true"]{
+  background:#e2e8f0;
+  color:#64748b;
+  border-color:#dbe3ed;
+  cursor:default;
+}
+.quiz-link:focus-visible,nav a:focus-visible{
+  outline:3px solid #f59e0b;
+  outline-offset:2px;
+}
 .hangeul-card{
   display:flex;
   align-items:center;
-  gap:18px;
-
-  padding:24px;
-  background:linear-gradient(135deg,#ffffff,#eff6ff);
-  border:2px solid #93c5fd;
-  border-radius:18px;
-
-  color:var(--text);
-  text-decoration:none;
-  transition:.2s;
+  gap:20px;
+  flex-wrap:wrap;
 }
-
-.hangeul-card.available:hover{
-  transform:translateY(-3px);
-  border-color:var(--primary);
-  box-shadow:0 6px 18px #2563eb15;
-}
-
 .hangeul-symbol{
   width:90px;
   height:90px;
-  flex-shrink:0;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  border-radius:18px;
-  background:var(--primary);
-  color:white;
-
+  display:grid;
+  place-items:center;
   font-size:48px;
   font-weight:bold;
-}
-
-.hangeul-info{
-  flex:1;
-}
-
-.hangeul-info h3{
-  font-size:24px;
-  margin:0 0 4px;
-  color:var(--primary-dark);
-}
-
-.hangeul-info p{
-  margin:3px 0;
-  font-size:14px;
-}
-
-.hangeul-info .description{
-  color:var(--muted);
-  font-size:12px;
-}
-
-.hangeul-tags{
-  display:flex;
-  flex-wrap:wrap;
-  gap:5px;
-  margin-top:10px;
-}
-
-.hangeul-tag{
-  padding:3px 9px;
-  border-radius:6px;
-  background:#dbeafe;
-  color:var(--primary-dark);
-  font-size:12px;
-}
-
-.hangeul-card .card-right{
-  align-self:center;
-}
-
-/* =========================================
-   7. 단원 그룹
-========================================= */
-
-.unit-group{
-  margin:0 0 18px;
-  padding:20px;
-  background:white;
-  border:1px solid var(--border);
-  border-radius:17px;
-}
-
-.group-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  margin-bottom:14px;
-}
-
-.group-heading h3{
-  margin:0;
-  color:var(--text);
-  font-size:16px;
-}
-
-.group-number{
-  background:#e2e8f0;
-  color:#475569;
-  padding:4px 10px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
-  white-space:nowrap;
-}
-
-.unit-grid{
-  display:grid;
-  grid-template-columns:
-    minmax(0,1fr) 24px
-    minmax(0,1fr) 24px
-    minmax(0,1fr);
-
-  align-items:stretch;
-  gap:6px;
-}
-
-.unit-arrow{
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  color:#94a3b8;
-  font-size:21px;
-  font-weight:bold;
-}
-
-/* =========================================
-   8. 개별 단원 카드
-========================================= */
-
-.unit-card{
-  position:relative;
-  min-height:164px;
-  padding:17px 12px;
-
-  display:flex;
-  flex-direction:column;
-  align-items:center;
-  justify-content:center;
-
-  background:var(--primary-light);
-  border:1px solid #bfdbfe;
-  border-radius:13px;
-
-  text-align:center;
-  text-decoration:none;
-  color:var(--primary-dark);
-
-  transition:
-    transform .2s,
-    box-shadow .2s,
-    background .2s;
-}
-
-.unit-card.available:hover{
-  transform:translateY(-4px);
-  box-shadow:0 6px 15px #1e40af15;
-  background:#dbeafe;
-  border-color:#60a5fa;
-}
-
-.unit-number{
-  font-size:30px;
-  font-weight:bold;
-  line-height:1.3;
-  margin:3px 0;
-}
-
-.unit-english{
-  font-size:13px;
-  margin:3px 0;
-  color:#475569;
-}
-
-.unit-vietnamese{
-  font-size:12px;
-  color:var(--muted);
-  margin:0 0 9px;
-}
-
-.unit-card.review{
-  background:var(--review-light);
-  border-color:#99f6e4;
-  color:var(--review);
-}
-
-.unit-card.review.available:hover{
-  background:#ccfbf1;
-  border-color:#2dd4bf;
-  box-shadow:0 6px 15px #0f766e15;
-}
-
-.review-range{
-  margin:1px 0 8px;
-  font-size:11px;
-  color:var(--review);
-}
-
-.review-symbol{
-  font-size:23px;
-  line-height:1;
-}
-
-/* =========================================
-   9. 퀴즈 등록 상태
-========================================= */
-
-.card-status{
-  display:inline-block;
-  padding:4px 10px;
-  border-radius:20px;
-  font-size:11px;
-  font-weight:bold;
-  white-space:nowrap;
-  margin-top:7px;
-}
-
-.status-checking{
-  background:#e2e8f0;
-  color:#64748b;
-}
-
-.status-available{
-  background:var(--success-light);
-  color:var(--success);
-}
-
-.status-unavailable{
-  background:#e2e8f0;
-  color:#64748b;
-}
-
-.status-unknown{
-  background:#fff7ed;
-  color:#9a3412;
-}
-
-.unit-card.unavailable{
-  background:#f8fafc;
-  border-color:#e2e8f0;
-  color:#94a3b8;
-  cursor:default;
-}
-
-.unit-card.review.unavailable{
-  background:#f0fdfa;
-  border-color:#d1eae5;
-  color:#659a92;
-}
-
-.hangeul-card.unavailable{
-  opacity:.7;
-  cursor:default;
-}
-
-.card-arrow{
-  display:block;
-  font-size:22px;
-  font-weight:bold;
-  color:var(--primary);
-}
-
-.unavailable .card-arrow{
-  color:#94a3b8;
-}
-
-/* =========================================
-   10. 등록 현황
-========================================= */
-
-.availability-panel{
-  background:white;
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:18px;
-  margin-top:20px;
-}
-
-.availability-heading{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  font-size:14px;
-}
-
-.availability-heading strong{
-  color:var(--primary-dark);
-}
-
-.progress-track{
-  height:10px;
-  margin:12px 0 8px;
-  border-radius:30px;
-  background:#e2e8f0;
-  overflow:hidden;
-}
-
-.progress-fill{
-  height:100%;
-  width:0%;
-  background:linear-gradient(
-    90deg,
-    #60a5fa,
-    #2563eb
-  );
-
-  border-radius:30px;
-  transition:width .4s;
-}
-
-.availability-note{
-  font-size:12px;
-  color:var(--muted);
-}
-
-/* =========================================
-   11. 하단 영역
-========================================= */
-
-.footer{
-  padding:25px 10px;
-  margin-top:25px;
-  text-align:center;
-  color:var(--muted);
-  font-size:12px;
-  border-top:1px solid var(--border);
-}
-
-.footer p{
-  margin:4px 0;
-}
-
-.top-button{
-  position:fixed;
-  right:18px;
-  bottom:18px;
-
-  width:45px;
-  height:45px;
-
-  display:flex;
-  justify-content:center;
-  align-items:center;
-
-  background:var(--primary);
   color:white;
-
-  border:none;
-  border-radius:50%;
-
-  font-size:20px;
-  font-weight:bold;
-  text-decoration:none;
-
-  box-shadow:0 3px 12px #00000020;
+  border-radius:18px;
+  background:var(--blue);
 }
-
-/* =========================================
-   12. 모바일 반응형
-========================================= */
-
-@media(max-width:600px){
-
-  .container{
-    padding:12px;
-  }
-
-  .header{
-    padding:28px 14px;
-    border-radius:16px;
-  }
-
-  .header h2{
-    font-size:18px;
-  }
-
-  .header-summary{
-    gap:6px;
-  }
-
-  .summary-item{
-    padding:7px 12px;
-    font-size:11px;
-  }
-
-  .summary-item strong{
-    font-size:18px;
-  }
-
-  .navigation{
-    gap:6px;
-  }
-
-  .nav-button{
-    font-size:12px;
-    padding:12px 4px;
-  }
-
-  .nav-button small{
-    font-size:10px;
-  }
-
-  .guide{
-    padding:15px;
-  }
-
-  .section-heading h2{
-    font-size:21px;
-  }
-
-  .section-icon{
-    width:44px;
-    height:44px;
-    font-size:18px;
-  }
-
-  .hangeul-card{
-    padding:17px 12px;
-    gap:12px;
-    flex-wrap:wrap;
-  }
-
-  .hangeul-symbol{
-    width:65px;
-    height:65px;
-    font-size:34px;
-  }
-
-  .hangeul-info h3{
-    font-size:20px;
-  }
-
-  .hangeul-info p{
-    font-size:12px;
-  }
-
-  .hangeul-card .card-right{
-    width:100%;
-    display:flex;
-    justify-content:flex-end;
-    align-items:center;
-    gap:10px;
-  }
-
-  .unit-group{
-    padding:12px;
-  }
-
-  .unit-grid{
-    grid-template-columns:
-      minmax(0,1fr) 10px
-      minmax(0,1fr) 10px
-      minmax(0,1fr);
-
-    gap:4px;
-  }
-
-  .unit-card{
-    min-height:145px;
-    padding:10px 3px;
-  }
-
-  .unit-number{
-    font-size:23px;
-  }
-
-  .unit-english{
-    font-size:11px;
-  }
-
-  .unit-vietnamese{
-    font-size:10px;
-  }
-
-  .unit-arrow{
-    font-size:13px;
-  }
-
-  .card-status{
-    font-size:9px;
-    padding:4px 6px;
-  }
-
-  .review-range{
-    font-size:10px;
-  }
-
-  .group-heading h3{
-    font-size:14px;
-  }
+.hangeul-info{flex:1;min-width:180px}
+.hangeul-info h3{margin:0}
+.bar{
+  height:10px;
+  background:#e2e8f0;
+  border-radius:20px;
+  overflow:hidden;
+  margin:8px 0 20px;
 }
-
+.bar div{
+  height:100%;
+  width:0;
+  background:var(--blue);
+  border-radius:20px;
+}
+#gameProgress{background:var(--green)}
+.count-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+}
+footer{
+  margin:30px 0 10px;
+  text-align:center;
+  font-size:12px;
+  color:var(--muted);
+}
+@media(max-width:700px){
+  .container{padding:12px}
+  .unit-grid{grid-template-columns:1fr}
+  .unit-actions{grid-template-columns:1fr 1fr}
+  .unit.review .unit-actions{grid-template-columns:1fr}
+  .unit-number{font-size:23px}
+  nav a{font-size:12px}
+  .summary div{padding:8px 13px}
+  .card,.group{padding:14px}
+}
 @media(prefers-reduced-motion:reduce){
-  html{
-    scroll-behavior:auto;
-  }
-
-  *{
-    transition:none!important;
-  }
+  html{scroll-behavior:auto}
 }
-
 </style>
 </head>
 
-<body id="top">
+<body>
 
 <div class="container">
 
-  <!-- =====================================
-       상단 제목
-  ====================================== -->
+<header class="header">
+  <div class="language-row">
+    <select id="language" aria-label="Language">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+      <option value="vi">Tiếng Việt</option>
+      <option value="mn">Монгол</option>
+      <option value="zh">中文</option>
+    </select>
+  </div>
 
-  <header class="header">
+  <h1>서울대 한국어 1</h1>
+  <p>KOREAN QUEST</p>
+  <h2 id="subtitle"></h2>
 
-    <span class="header-label">
-      KOREAN LANGUAGE LEARNING
-    </span>
+  <div class="summary">
+    <div><strong>한글</strong>Hangeul</div>
+    <div><strong>16</strong>Chapters</div>
+    <div><strong>8</strong>Reviews</div>
+    <div><strong>3</strong><span id="gameTypeLabel"></span></div>
+  </div>
+</header>
 
-    <h1>서울대 한국어 1</h1>
+<nav>
+  <a href="#hangeul" id="navHangeul"></a>
+  <a href="#book1a">서울대 한국어 1A</a>
+  <a href="#book1b">서울대 한국어 1B</a>
+</nav>
 
-    <h2>단원별 복습 퀴즈</h2>
+<section class="card guide">
+  <h3 style="margin-top:0" id="guideTitle"></h3>
+  <p>각 과의 어휘를 복습하고 종합 퀴즈를 풀어 보세요.
+     두 개의 과가 끝나면 복습 퀴즈를 풀어 보세요.</p>
+  <p class="translation" id="guideText"></p>
 
-    <p>Seoul National University Korean 1</p>
-    <p>Review &amp; Practice Quiz</p>
-    <p>Bài luyện tập và ôn tập tiếng Hàn</p>
+  <div class="flow">
+    <span>1과</span> →
+    <span>2과</span> →
+    <span class="review-flow">복습 1</span>
+  </div>
 
-    <div class="header-summary">
+  <div class="legend">
+    <span id="legendReady"></span>
+    <span id="legendWaiting"></span>
+  </div>
+</section>
 
-      <div class="summary-item">
-        <strong>한글</strong>
-        Hangeul
-      </div>
+<section id="hangeul">
+  <div class="section-title">
+    <div class="section-icon">한</div>
+    <div>
+      <h2>한글 배우기</h2>
+      <p>Learning Hangeul</p>
+    </div>
+  </div>
 
-      <div class="summary-item">
-        <strong>16</strong>
-        Chapters
-      </div>
-
-      <div class="summary-item">
-        <strong>8</strong>
-        Reviews
-      </div>
-
+  <div class="card hangeul-card">
+    <div class="hangeul-symbol">한</div>
+    <div class="hangeul-info">
+      <h3>자음 · 모음 · 받침</h3>
+      <div id="hangeulDescription" class="translation"></div>
     </div>
 
-  </header>
+    <div id="hangeulLink" style="min-width:160px;flex:1"></div>
+  </div>
+</section>
 
-  <!-- =====================================
-       빠른 이동 메뉴
-  ====================================== -->
-
-  <nav class="navigation">
-
-    <a href="#hangeul" class="nav-button">
-      한글 배우기
-      <small>Learning Hangeul</small>
-    </a>
-
-    <a href="#book1a" class="nav-button">
-      서울대 한국어 1A
-      <small>Chapter 1–8</small>
-    </a>
-
-    <a href="#book1b" class="nav-button">
-      서울대 한국어 1B
-      <small>Chapter 9–16</small>
-    </a>
-
-  </nav>
-
-  <!-- =====================================
-       학습 방법 안내
-  ====================================== -->
-
-  <section class="guide">
-
-    <h3 class="guide-title">
-      📖 학습 방법 / How to Study
-    </h3>
-
-    <p>
-      각 과의 퀴즈를 순서대로 풀고, 두 개의 과가
-      끝나면 복습 퀴즈를 풀어 보세요.
-    </p>
-
-    <p class="translation">
-      Complete the quizzes in order.
-      After every two chapters, complete the review quiz.
-    </p>
-
-    <p class="translation">
-      Hãy làm bài luyện tập theo thứ tự.
-      Sau mỗi hai bài, hãy làm bài ôn tập tương ứng.
-    </p>
-
-    <div class="learning-flow">
-
-      <div class="flow-chapter">
-        1과
-        <br>
-        <small>Chapter 1</small>
-      </div>
-
-      <div class="flow-arrow">→</div>
-
-      <div class="flow-chapter">
-        2과
-        <br>
-        <small>Chapter 2</small>
-      </div>
-
-      <div class="flow-arrow">→</div>
-
-      <div class="flow-chapter flow-review">
-        복습 1
-        <br>
-        <small>Review 1</small>
-      </div>
-
+<section id="book1a">
+  <div class="section-title">
+    <div class="section-icon">1A</div>
+    <div>
+      <h2>서울대 한국어 1A</h2>
+      <p>Chapter 1–8 · Review 1–4</p>
     </div>
+  </div>
+  <div id="units1A"></div>
+</section>
 
-    <div class="status-guide">
-
-      <span>
-        <span class="status-dot dot-ready"></span>
-        학습 가능 / Available
-      </span>
-
-      <span>
-        <span class="status-dot dot-waiting"></span>
-        준비 중 / Coming soon
-      </span>
-
+<section id="book1b">
+  <div class="section-title">
+    <div class="section-icon" style="background:#4338ca">1B</div>
+    <div>
+      <h2>서울대 한국어 1B</h2>
+      <p>Chapter 9–16 · Review 5–8</p>
     </div>
-
-  </section>
-
-  <!-- =====================================
-       한글 배우기
-  ====================================== -->
-
-  <section id="hangeul" class="book-section">
-
-    <div class="section-heading">
-
-      <div class="section-icon">한</div>
-
-      <div>
-        <h2>한글 배우기</h2>
-        <p>Learning Hangeul · Học bảng chữ cái Hàn Quốc</p>
-      </div>
-
-    </div>
-
-    <a class="hangeul-card quiz-link"
-       data-file="hangeul.html"
-       href="hangeul.html">
-
-      <div class="hangeul-symbol">
-        한
-      </div>
-
-      <div class="hangeul-info">
-
-        <h3>한글 배우기 복습</h3>
-
-        <p>자음 · 모음 · 받침</p>
-
-        <p class="description">
-          Consonants · Vowels · Final Consonants
-        </p>
-
-        <p class="description">
-          Phụ âm · Nguyên âm · Phụ âm cuối
-        </p>
-
-        <div class="hangeul-tags">
-
-          <span class="hangeul-tag">문자 인식</span>
-          <span class="hangeul-tag">음절 구성</span>
-          <span class="hangeul-tag">듣기</span>
-          <span class="hangeul-tag">쓰기</span>
-          <span class="hangeul-tag">90문항</span>
-
-        </div>
-
-      </div>
-
-      <div class="card-right">
-
-        <span class="card-status status-checking">
-          확인 중
-        </span>
-
-        <span class="card-arrow">→</span>
-
-      </div>
-
-    </a>
-
-  </section>
-
-  <!-- =====================================
-       서울대 한국어 1A
-       1~8과 / 복습 1~4
-  ====================================== -->
-
-  <section id="book1a" class="book-section">
-
-    <div class="section-heading">
-
-      <div class="section-icon">1A</div>
-
-      <div>
-
-        <h2>서울대 한국어 1A</h2>
-
-        <p>
-          Chapter 1–8 · Review 1–4
-        </p>
-
-      </div>
-
-    </div>
-
-    <div id="units1A"></div>
-
-  </section>
-
-  <!-- =====================================
-       서울대 한국어 1B
-       9~16과 / 복습 5~8
-  ====================================== -->
-
-  <section id="book1b" class="book-section">
-
-    <div class="section-heading">
-
-      <div class="section-icon book-b">1B</div>
-
-      <div>
-
-        <h2>서울대 한국어 1B</h2>
-
-        <p>
-          Chapter 9–16 · Review 5–8
-        </p>
-
-      </div>
-
-    </div>
-
-    <div id="units1B"></div>
-
-  </section>
-
-  <!-- =====================================
-       퀴즈 등록 현황
-  ====================================== -->
-
-  <section class="availability-panel">
-
-    <div class="availability-heading">
-
-      <strong>
-        퀴즈 등록 현황
-      </strong>
-
-      <span id="availabilityCount">
-        확인 중...
-      </span>
-
-    </div>
-
-    <div class="progress-track">
-
-      <div
-        class="progress-fill"
-        id="availabilityProgress">
-      </div>
-
-    </div>
-
-    <div
-      id="availabilityNote"
-      class="availability-note">
-
-      등록된 학습 자료를 확인하고 있습니다.
-
-    </div>
-
-    <div class="availability-note">
-
-      Quiz availability · Tiến độ cập nhật bài tập
-
-    </div>
-
-  </section>
-
-  <!-- =====================================
-       하단 안내
-  ====================================== -->
-
-  <footer class="footer">
-
-    <p>
-      <strong>서울대 한국어 1A · 1B</strong>
-    </p>
-
-    <p>
-      Korean Language Review &amp; Practice
-    </p>
-
-    <p>
-      한국어 학습자를 위한 단원별 복습 활동
-    </p>
-
-    <p>
-      Bài luyện tập dành cho người học tiếng Hàn
-    </p>
-
-  </footer>
+  </div>
+  <div id="units1B"></div>
+</section>
+
+<section class="card">
+  <h3 id="availabilityTitle"></h3>
+
+  <div class="count-row">
+    <strong id="quizCountLabel"></strong>
+    <span id="quizCount">0 / 25</span>
+  </div>
+  <div class="bar"><div id="quizProgress"></div></div>
+
+  <div class="count-row">
+    <strong id="gameCountLabel"></strong>
+    <span id="gameCount">0 / 16</span>
+  </div>
+  <div class="bar"><div id="gameProgress"></div></div>
+
+  <small id="availabilityNote" class="translation"></small>
+</section>
+
+<footer>
+  <strong>서울대 한국어 1A · 1B</strong>
+  <p>Korean Language Learning</p>
+  <a href="#" style="color:#2563eb">↑ TOP</a>
+</footer>
 
 </div>
 
-<a href="#top"
-   class="top-button"
-   aria-label="맨 위로 이동">
-  ↑
-</a>
-
 <script>
-
 "use strict";
 
-/* =========================================
-   1. 단원 구성
+const LANGS=["ko","en","vi","mn","zh"];
+const LANG_KEY="SNU_QUIZ_LANGUAGE";
 
-   1A:
-   1과 → 2과 → 복습 1
-   3과 → 4과 → 복습 2
-   5과 → 6과 → 복습 3
-   7과 → 8과 → 복습 4
+let lang="ko";
 
-   1B:
-   9과 → 10과 → 복습 5
-   11과 → 12과 → 복습 6
-   13과 → 14과 → 복습 7
-   15과 → 16과 → 복습 8
-========================================= */
+try{
+  const saved=localStorage.getItem(LANG_KEY);
+  if(LANGS.includes(saved))lang=saved;
+}catch(e){}
 
-const TOTAL_CHAPTERS = 16;
-const TOTAL_REVIEWS = 8;
-const TOTAL_QUIZZES = 25;
-
-const UNIT_GROUPS = [
-
-  {start:1, end:2, review:1, book:"1A"},
-  {start:3, end:4, review:2, book:"1A"},
-  {start:5, end:6, review:3, book:"1A"},
-  {start:7, end:8, review:4, book:"1A"},
-
-  {start:9, end:10, review:5, book:"1B"},
-  {start:11, end:12, review:6, book:"1B"},
-  {start:13, end:14, review:7, book:"1B"},
-  {start:15, end:16, review:8, book:"1B"}
-
-];
-
-/* =========================================
-   2. 단원 제목 설정
-
-   교재의 정확한 단원 제목을 확인한 후
-   아래 빈 문자열 안에 제목을 입력하면
-   각 단원 카드에 자동으로 표시됩니다.
-========================================= */
-
-const CHAPTER_TITLES = {
-
-  1:"",
-  2:"",
-  3:"",
-  4:"",
-  5:"",
-  6:"",
-  7:"",
-  8:"",
-  9:"",
-  10:"",
-  11:"",
-  12:"",
-  13:"",
-  14:"",
-  15:"",
-  16:""
-
+const L={
+  subtitle:[
+    "단원별 종합 퀴즈 · 어휘 미니게임",
+    "Review quizzes and vocabulary games",
+    "Bài ôn tập và trò chơi từ vựng",
+    "Давтлага ба үгийн сангийн тоглоом",
+    "单元综合测验与词汇小游戏"
+  ],
+  gameTypes:["게임 유형","Game types","Loại trò chơi","Тоглоомын төрөл","游戏类型"],
+  hangeul:["한글 배우기","Learning Hangeul","Học chữ Hàn","Хангыл сурах","学习韩文"],
+  guide:["학습 방법","How to study","Cách học","Суралцах арга","学习方法"],
+  guideText:[
+    "어휘 미니게임은 자유롭게 반복할 수 있습니다.",
+    "Practice vocabulary, complete each lesson quiz, then take a review quiz after every two lessons.",
+    "Ôn từ vựng, làm bài kiểm tra từng bài và làm bài ôn tập sau mỗi hai bài.",
+    "Үгийн сангаа давтаад хичээл бүрийн шалгалтыг хийж, хоёр хичээл тутамд давтлага хийнэ үү.",
+    "先复习词汇，再完成单元测验，每学习两课后完成一次复习测验。"
+  ],
+  ready:["학습 시작","Start","Bắt đầu","Эхлэх","开始学习"],
+  waiting:["준비 중","Coming soon","Đang chuẩn bị","Бэлтгэж байна","准备中"],
+  checking:["확인 중","Checking","Đang kiểm tra","Шалгаж байна","检查中"],
+  unknown:["확인 불가","Unavailable to check","Không thể kiểm tra","Шалгах боломжгүй","无法确认"],
+  quiz:["종합 퀴즈","Review quiz","Bài kiểm tra","Нэгдсэн шалгалт","综合测验"],
+  game:["어휘 미니게임","Vocabulary games","Trò chơi từ vựng","Үгийн сангийн тоглоом","词汇小游戏"],
+  review:["복습 퀴즈","Review quiz","Bài ôn tập","Давтлага","复习测验"],
+  chapter:["과","Lesson","Bài","Хичээл","课"],
+  reviewName:["복습","Review","Ôn tập","Давтлага","复习"],
+  availability:["학습 자료 등록 현황","Available activities","Tiến độ cập nhật","Бүртгэгдсэн материал","学习资料更新情况"],
+  quizCount:["종합 퀴즈 등록","Review quizzes","Bài kiểm tra","Шалгалт","综合测验"],
+  gameCount:["어휘 게임 등록","Vocabulary games","Trò chơi từ vựng","Үгийн тоглоом","词汇游戏"],
+  note:[
+    "등록 상태를 확인한 자료만 열 수 있습니다.",
+    "Only verified activities can be opened.",
+    "Chỉ mở được các bài đã được xác nhận.",
+    "Зөвхөн баталгаажсан материалыг нээж болно.",
+    "只能打开已确认存在的学习资料。"
+  ],
+  hangeulDesc:[
+    "한글 읽기와 쓰기",
+    "Consonants, vowels and final consonants",
+    "Phụ âm, nguyên âm và phụ âm cuối",
+    "Гийгүүлэгч, эгшиг, төгсгөлийн гийгүүлэгч",
+    "辅音、元音与收音"
+  ]
 };
 
-/* =========================================
-   3. HTML 특수 문자 처리
-========================================= */
-
-function escapeHtml(value){
-
-  return String(value ?? "")
-    .replaceAll("&","&amp;")
-    .replaceAll("<","&lt;")
-    .replaceAll(">","&gt;")
-    .replaceAll('"',"&quot;")
-    .replaceAll("'","&#39;");
-
+function tr(k){
+  return L[k][LANGS.indexOf(lang)]||L[k][0];
 }
 
-/* =========================================
-   4. 일반 단원 카드 생성
-========================================= */
+/* 확인된 단원 제목.
+   나머지는 기존처럼 단원 번호만 표시 */
 
-function createChapterCard(number){
+const TITLES={
+  1:"안녕하세요?",
+  2:"이거는 뭐예요?",
+  3:"한국어를 공부해요",
+  4:"어디에 있어요?",
+  5:"주말에 친구를 만났어요",
+  6:"얼마예요?"
+};
 
-  const filename = `ch${number}.html`;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",
+  '"':"&quot;","'":"&#39;"
+})[c]);
 
-  const title = CHAPTER_TITLES[number] || "";
-
+function linkHTML(file,type,label){
   return `
-
-    <a
-      href="${filename}"
-      data-file="${filename}"
-      class="unit-card quiz-link">
-
-      <div class="unit-number">
-        ${number}과
-      </div>
-
-      ${title ? `
-
-        <div style="
-          font-size:13px;
-          font-weight:bold;
-          margin:5px 0;
-        ">
-          ${escapeHtml(title)}
-        </div>
-
-      ` : ""}
-
-      <div class="unit-english">
-        Chapter ${number}
-      </div>
-
-      <div class="unit-vietnamese">
-        Bài ${number}
-      </div>
-
-      <span class="card-status status-checking">
-        확인 중
-      </span>
-
+    <a class="quiz-link ${type}"
+       data-file="${esc(file)}"
+       data-type="${type}"
+       data-label="${label}"
+       data-status="checking"
+       aria-disabled="true"
+       tabindex="-1">
+      <span class="link-label">${esc(tr(label))}</span>
+      <span class="status">⏳ ${esc(tr("checking"))}</span>
     </a>
-
   `;
-
 }
 
-/* =========================================
-   5. 복습 단원 카드 생성
-========================================= */
-
-function createReviewCard(review,start,end){
-
-  const filename = `review${review}.html`;
-
+function chapterHTML(n){
   return `
+    <div class="unit">
+      <div class="unit-number">${n}과</div>
+      <div class="unit-title">${esc(TITLES[n]||"")}</div>
+      <div class="unit-subtitle"
+           data-chapter="${n}">Lesson ${n}</div>
 
-    <a
-      href="${filename}"
-      data-file="${filename}"
-      class="unit-card review quiz-link">
-
-      <div class="review-symbol">
-        ↻
+      <div class="unit-actions">
+        ${linkHTML("ch"+n+".html","normal","quiz")}
+        ${linkHTML("ch"+n+"-game.html","game","game")}
       </div>
-
-      <div class="unit-number">
-        복습 ${review}
-      </div>
-
-      <div class="review-range">
-        ${start}과 + ${end}과
-      </div>
-
-      <div class="unit-english">
-        Review ${review}
-      </div>
-
-      <div class="unit-vietnamese">
-        Ôn tập ${review}
-      </div>
-
-      <span class="card-status status-checking">
-        확인 중
-      </span>
-
-    </a>
-
+    </div>
   `;
-
 }
 
-/* =========================================
-   6. 두 개의 과와 복습 단원 묶기
-========================================= */
-
-function createUnitGroup(group){
-
+function reviewHTML(r){
   return `
-
-    <article class="unit-group">
-
-      <div class="group-heading">
-
-        <h3>
-          ${group.start}과 ~ ${group.end}과
-        </h3>
-
-        <span class="group-number">
-          UNIT ${String(group.review).padStart(2,"0")}
-        </span>
-
+    <div class="unit review">
+      <div class="unit-number">복습 ${r}</div>
+      <div class="unit-title">${r*2-1}과 + ${r*2}과</div>
+      <div class="unit-subtitle"
+           data-review="${r}">Review ${r}</div>
+      <div class="unit-actions">
+        ${linkHTML("review"+r+".html","review-link","review")}
       </div>
+    </div>
+  `;
+}
 
+function groupHTML(r){
+  return `
+    <article class="group">
+      <h3>${r*2-1}과 → ${r*2}과 → 복습 ${r}</h3>
       <div class="unit-grid">
-
-        ${createChapterCard(group.start)}
-
-        <div class="unit-arrow"
-             aria-hidden="true">
-          →
-        </div>
-
-        ${createChapterCard(group.end)}
-
-        <div class="unit-arrow"
-             aria-hidden="true">
-          →
-        </div>
-
-        ${createReviewCard(
-          group.review,
-          group.start,
-          group.end
-        )}
-
+        ${chapterHTML(r*2-1)}
+        ${chapterHTML(r*2)}
+        ${reviewHTML(r)}
       </div>
-
     </article>
-
   `;
-
 }
-
-/* =========================================
-   7. 1A 및 1B 단원 출력
-========================================= */
 
 function renderUnits(){
+  document.getElementById("units1A").innerHTML=
+    [1,2,3,4].map(groupHTML).join("");
 
-  document.getElementById("units1A").innerHTML =
+  document.getElementById("units1B").innerHTML=
+    [5,6,7,8].map(groupHTML).join("");
 
-    UNIT_GROUPS
-      .filter(group => group.book === "1A")
-      .map(createUnitGroup)
-      .join("");
-
-  document.getElementById("units1B").innerHTML =
-
-    UNIT_GROUPS
-      .filter(group => group.book === "1B")
-      .map(createUnitGroup)
-      .join("");
-
+  document.getElementById("hangeulLink").innerHTML=
+    linkHTML("hangeul.html","normal","quiz");
 }
 
-/* =========================================
-   8. 파일 등록 여부 자동 확인
+function refreshLink(card){
+  const status=card.dataset.status;
+  const available=status==="available";
 
-   GitHub Pages에 퀴즈 파일이 있으면
-   학습 가능 상태로 표시합니다.
+  card.classList.toggle("available",available);
 
-   파일이 없으면 준비 중으로 표시합니다.
+  card.querySelector(".link-label").textContent=
+    (card.dataset.type==="game"?"🎮 ":"📝 ")+
+    tr(card.dataset.label);
 
-   네트워크 오류 등의 이유로 확인할 수
-   없는 경우에는 링크를 유지합니다.
-========================================= */
+  const label={
+    available:"▶ "+tr("ready"),
+    unavailable:"🔒 "+tr("waiting"),
+    checking:"⏳ "+tr("checking"),
+    unknown:"⚠ "+tr("unknown")
+  };
 
-async function checkFile(filename){
+  card.querySelector(".status").textContent=label[status];
 
-  if(location.protocol === "file:"){
-    return "unknown";
-  }
+  if(available){
+    const url=card.dataset.file+
+      (card.dataset.type==="game"?"?lang="+lang:"");
 
-  try{
-
-    const response = await fetch(filename,{
-
-      method:"HEAD",
-      cache:"no-cache"
-
-    });
-
-    if(response.ok){
-      return "available";
-    }
-
-    if(response.status === 404){
-      return "unavailable";
-    }
-
-    if(response.status === 405 ||
-       response.status === 501){
-
-      const getResponse = await fetch(filename,{
-
-        method:"GET",
-        cache:"no-cache"
-
-      });
-
-      if(getResponse.ok){
-        return "available";
-      }
-
-      if(getResponse.status === 404){
-        return "unavailable";
-      }
-
-    }
-
-    return "unknown";
-
-  }catch(error){
-
-    return "unknown";
-
-  }
-
-}
-
-/* =========================================
-   9. 카드 상태 변경
-========================================= */
-
-function setCardStatus(card,status){
-
-  const badge = card.querySelector(".card-status");
-
-  card.classList.remove(
-    "available",
-    "unavailable",
-    "unknown"
-  );
-
-  badge.classList.remove(
-    "status-checking",
-    "status-available",
-    "status-unavailable",
-    "status-unknown"
-  );
-
-  if(status === "available"){
-
-    card.classList.add("available");
-
-    card.setAttribute(
-      "href",
-      card.dataset.file
-    );
-
+    card.setAttribute("href",url);
     card.removeAttribute("aria-disabled");
     card.removeAttribute("tabindex");
-
-    badge.classList.add("status-available");
-
-    badge.textContent = "▶ 학습 시작";
-
-    card.title = "클릭하여 학습 시작";
-
-  }else if(status === "unavailable"){
-
-    card.classList.add("unavailable");
-
-    card.removeAttribute("href");
-
-    card.setAttribute(
-      "aria-disabled",
-      "true"
-    );
-
-    card.setAttribute("tabindex","-1");
-
-    badge.classList.add("status-unavailable");
-
-    badge.textContent = "준비 중";
-
-    card.title = "아직 등록되지 않은 퀴즈입니다.";
 
   }else{
-
-    card.classList.add("unknown");
-
-    card.setAttribute(
-      "href",
-      card.dataset.file
-    );
-
-    card.removeAttribute("aria-disabled");
-    card.removeAttribute("tabindex");
-
-    badge.classList.add("status-unknown");
-
-    badge.textContent = "열기";
-
-    card.title = "등록 상태를 확인하지 못했습니다.";
-
+    card.removeAttribute("href");
+    card.setAttribute("aria-disabled","true");
+    card.setAttribute("tabindex","-1");
   }
-
 }
 
-/* =========================================
-   10. 전체 퀴즈 등록 현황 확인
-========================================= */
+function updateLanguage(){
 
-async function checkAllQuizzes(){
+  const ids={
+    subtitle:"subtitle",
+    gameTypeLabel:"gameTypes",
+    navHangeul:"hangeul",
+    guideTitle:"guide",
+    guideText:"guideText",
+    availabilityTitle:"availability",
+    quizCountLabel:"quizCount",
+    gameCountLabel:"gameCount",
+    availabilityNote:"note",
+    hangeulDescription:"hangeulDesc"
+  };
 
-  const cards = Array.from(
-    document.querySelectorAll(".quiz-link")
-  );
+  Object.entries(ids).forEach(([id,k])=>{
+    document.getElementById(id).textContent=tr(k);
+  });
 
-  let availableCount = 0;
-  let unavailableCount = 0;
-  let unknownCount = 0;
+  document.getElementById("legendReady").textContent=
+    "🟢 "+tr("ready");
 
-  await Promise.all(
+  document.getElementById("legendWaiting").textContent=
+    "⚪ "+tr("waiting");
 
-    cards.map(async card => {
+  document.querySelectorAll("[data-chapter]").forEach(el=>{
+    el.textContent=lang==="ko"?
+      "Lesson "+el.dataset.chapter:
+      tr("chapter")+" "+el.dataset.chapter;
+  });
 
-      const filename = card.dataset.file;
+  document.querySelectorAll("[data-review]").forEach(el=>{
+    el.textContent=lang==="ko"?
+      "Review "+el.dataset.review:
+      tr("reviewName")+" "+el.dataset.review;
+  });
 
-      const status = await checkFile(filename);
+  document.querySelectorAll(".quiz-link").forEach(refreshLink);
 
-      setCardStatus(card,status);
+  document.getElementById("language").value=lang;
 
-      if(status === "available"){
-
-        availableCount++;
-
-      }else if(status === "unavailable"){
-
-        unavailableCount++;
-
-      }else{
-
-        unknownCount++;
-
-      }
-
-    })
-
-  );
-
-  const percent = Math.round(
-    availableCount / TOTAL_QUIZZES * 100
-  );
-
-  document.getElementById(
-    "availabilityCount"
-  ).textContent =
-    `${availableCount} / ${TOTAL_QUIZZES}`;
-
-  document.getElementById(
-    "availabilityProgress"
-  ).style.width =
-    `${percent}%`;
-
-  let message =
-    `전체 ${TOTAL_QUIZZES}개 퀴즈 중 ` +
-    `${availableCount}개가 등록되었습니다. ` +
-    `준비 중: ${unavailableCount}개`;
-
-  if(unknownCount > 0){
-
-    message += ` · 확인 불가: ${unknownCount}개`;
-
-  }
-
-  document.getElementById(
-    "availabilityNote"
-  ).textContent = message;
-
+  try{localStorage.setItem(LANG_KEY,lang)}catch(e){}
 }
 
-/* =========================================
-   11. 준비 중인 퀴즈 클릭 방지
-========================================= */
+/* 실제 파일 존재 여부 확인.
+   파일이 확인되지 않으면 링크를 열지 않음. */
 
-document.addEventListener("click",function(event){
+async function checkFile(file){
 
-  const card = event.target.closest(
-    ".quiz-link"
-  );
+  if(location.protocol==="file:")return "unknown";
 
-  if(!card)return;
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),10000);
 
-  if(card.classList.contains("unavailable")){
+  try{
+    let response=await fetch(file,{
+      method:"HEAD",
+      cache:"no-cache",
+      signal:controller.signal
+    });
 
-    event.preventDefault();
+    if(response.status===405||response.status===501){
+      response=await fetch(file,{
+        method:"GET",
+        cache:"no-cache",
+        signal:controller.signal
+      });
+    }
 
-    alert(
-      "아직 등록되지 않은 퀴즈입니다.\n" +
-      "This quiz is coming soon.\n" +
-      "Bài tập này chưa được cập nhật."
-    );
+    if(response.ok&&!response.redirected)return "available";
 
+    if(response.status===404||response.status===410)
+      return "unavailable";
+
+    return "unknown";
+
+  }catch(e){
+    return "unknown";
+
+  }finally{
+    clearTimeout(timeout);
   }
+}
 
+function updateCounts(){
+  const normal=[
+    ...document.querySelectorAll('.quiz-link:not(.game)')
+  ];
+  const games=[
+    ...document.querySelectorAll('.quiz-link.game')
+  ];
+
+  const q=normal.filter(
+    el=>el.dataset.status==="available"
+  ).length;
+
+  const g=games.filter(
+    el=>el.dataset.status==="available"
+  ).length;
+
+  document.getElementById("quizCount").textContent=q+" / 25";
+  document.getElementById("gameCount").textContent=g+" / 16";
+
+  document.getElementById("quizProgress").style.width=
+    q/25*100+"%";
+
+  document.getElementById("gameProgress").style.width=
+    g/16*100+"%";
+}
+
+async function checkAll(){
+  const links=[...document.querySelectorAll(".quiz-link")];
+
+  links.forEach(card=>{
+    card.dataset.status="checking";
+    refreshLink(card);
+  });
+
+  /* 요청을 나누어 서버 부담을 줄임 */
+  for(let i=0;i<links.length;i+=8){
+
+    await Promise.all(
+      links.slice(i,i+8).map(async card=>{
+        card.dataset.status=await checkFile(card.dataset.file);
+        refreshLink(card);
+        updateCounts();
+      })
+    );
+  }
+}
+
+document.getElementById("language")
+  .addEventListener("change",e=>{
+    lang=e.target.value;
+    updateLanguage();
+  });
+
+window.addEventListener("pageshow",e=>{
+  if(e.persisted){
+    try{
+      const saved=localStorage.getItem(LANG_KEY);
+      if(LANGS.includes(saved))lang=saved;
+    }catch(e){}
+
+    updateLanguage();
+    checkAll();
+  }
 });
 
-/* =========================================
-   12. 최초 실행
-========================================= */
-
 renderUnits();
-checkAllQuizzes();
+updateLanguage();
+checkAll();
 
 </script>
 
