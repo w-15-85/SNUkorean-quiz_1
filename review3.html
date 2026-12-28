@@ -349,6 +349,9 @@ fixPast:["잘못된 동사만 해요체 과거형으로 고쳐 쓰세요.","Corr
   sentence:["문장 전체를 쓰세요.","Write the complete sentence.","Viết cả câu hoàn chỉnh.","Өгүүлбэрийг бүтнээр нь бичнэ үү.","请写出完整句子。"],
   tiles:["어절을 순서대로 선택해 문장을 만드세요.","Tap the words in the correct order.","Chọn các từ theo đúng thứ tự.","Үгсийг зөв дарааллаар сонгоно уу.","请按正确顺序排列词语。"],
   audio:["음성을 듣고 알맞은 답을 고르세요.","Listen and choose the correct answer.","Nghe và chọn đáp án đúng.","Сонсоод зөв хариултыг сонгоно уу.","请听录音并选择正确答案。"],
+  addParticle:["추가의 의미를 나타내는 조사만 쓰세요.","Write only the particle that indicates addition.","Chỉ viết trợ từ biểu thị ý nghĩa bổ sung.","Нэмэх утга илэрхийлэх нөхцөлийг л бичнэ үү.","只写表示追加意义的助词。"],
+  addComma:["추가의 의미를 나타내는 조사와 단위 명사를 순서대로 쉼표로 구분하여 쓰세요.","Write the particle indicating addition and the counter, separated by a comma.","Viết trợ từ biểu thị ý nghĩa bổ sung và từ chỉ đơn vị theo thứ tự, cách nhau bằng dấu phẩy.","Нэмэх утга илэрхийлэх нөхцөл, тоолох нэгжийг дарааллаар таслалаар тусгаарлан бичнэ үү.","按顺序写表示追加意义的助词和量词，用逗号分隔。"],
+  subjectParticle:["주격 조사만 쓰세요.","Write only the subject particle.","Chỉ viết trợ từ chủ ngữ.","Зөвхөн өгүүлэгдэхүүний нөхцөлийг бичнэ үү.","只写主格助词。"],
   comma:["두 답을 순서대로 쉼표로 구분하여 쓰세요.","Write both answers in order, separated by a comma.","Viết hai đáp án theo thứ tự, cách nhau bằng dấu phẩy.","Хоёр хариултыг дарааллаар таслалаар тусгаарлан бичнэ үү.","请按顺序填写两个答案，并用逗号分隔。"],
   free:["조건에 맞게 세 문장을 쓰세요. 자동 채점하지 않습니다.","Write three sentences following the prompts. Not automatically graded.","Viết ba câu theo yêu cầu. Không chấm tự động.","Шаардлагын дагуу гурван өгүүлбэр бичнэ үү. Автоматаар дүгнэхгүй.","请按要求写三个句子。本题不自动评分。"]
 };
@@ -1114,7 +1117,7 @@ const DATA=[
     {
       "type": "write",
       "stem": "가: 사과 한 개 주세요.\n나: 네.\n가: 그리고 딸기(     ) 두 (     ) 주세요.",
-      "ins": "comma",
+      "ins": "addComma",
       "answers": [
         "도,개"
       ],
