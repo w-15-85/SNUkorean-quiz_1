@@ -349,6 +349,12 @@ h3{margin:5px 0}
   }
 })();
 </script>
+<style>
+.lesson-switch{display:inline-block;padding:12px 18px;margin:4px auto;background:#176a4b;color:white;border-radius:12px;font-weight:700;line-height:1.45;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.lesson-switch:hover{background:#12543b}
+.lesson-switch:focus-visible{outline:3px solid #2358ae;outline-offset:3px}
+@media print{.lesson-switch{display:none}}
+</style>
 </head>
 
 <body>
@@ -400,6 +406,7 @@ const queryLang=new URLSearchParams(location.search).get("lang");
 if(LANGS.includes(queryLang))lang=queryLang;
 
 const L={
+  lessonQuiz:["7과 종합 퀴즈","Lesson 7 quiz","Bài kiểm tra tổng hợp bài 7","7-р хичээлийн нэгдсэн сорил","第7课综合测验"],
   title:[
     "7과 어휘 미니게임",
     "Lesson 7 Vocabulary Games",
@@ -736,7 +743,7 @@ function makeQuestion(r){
     let tiles=shuffle([...letters,...distractors]);
 
     /* 정답 순서가 그대로 나오지 않도록 조정 */
-    if(tiles.slice(0,letters.length).join("")===word){
+    if(tiles.slice(0,letters.length).join("")===letters.join("")){
       const last=tiles.length-1;
       [tiles[0],tiles[last]]=[tiles[last],tiles[0]];
     }
@@ -1196,7 +1203,7 @@ function renderMenu(){
       <small>SEOUL NATIONAL UNIVERSITY KOREAN 1A</small>
       <h1>날씨가 어떻습니까?</h1>
       <h2>${esc(tr("title"))}</h2>
-      <p>WEATHER QUEST</p>
+      <a class="lesson-switch" href="ch7.html">📝 ${esc(tr("lessonQuiz"))} →</a>
     </section>
 
     <section class="card">
