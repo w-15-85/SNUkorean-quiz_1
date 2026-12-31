@@ -440,6 +440,37 @@ select,input{
 (() => {
   const zone = '.question';
   const editable = 'input,textarea,select,[contenteditable="true"]';
+  const answerField = '#writing,#directAnswer,#answerInput,#freeInput,input.answer-input,input[id^="in-"],.question-item input';
+  function protectAnswer(e) {
+    const field = e.target.closest?.(answerField);
+    if (!field) return;
+    if (e.type === 'beforeinput' && !/^(insertFromPaste|insertFromDrop|deleteByCut|deleteByDrag)/.test(e.inputType || '')) return;
+    e.preventDefault();
+    if (['copy','cut','paste','drop'].includes(e.type)) {
+      const messages = {
+        ko:'답안은 직접 입력하세요. 복사·잘라내기·붙여넣기는 사용할 수 없습니다.',
+        en:'Type your answer directly. Copy, cut and paste are disabled.',
+        vi:'Hãy tự gõ câu trả lời. Không thể sao chép, cắt hoặc dán.',
+        mn:'Хариултаа өөрөө бичнэ үү. Хуулах, хайчлах, буулгах боломжгүй.',
+        zh:'请直接输入答案。无法复制、剪切或粘贴。'
+      };
+      const lang = document.querySelector('#language, #lang, select')?.value || 'ko';
+      let notice = document.getElementById('answer-clipboard-note');
+      if (!notice) {
+        notice = document.createElement('div');
+        notice.id = 'answer-clipboard-note';
+        notice.setAttribute('role','status');
+        notice.style.cssText='position:fixed;left:50%;top:12px;transform:translateX(-50%);width:max-content;max-width:85vw;background:#183a32;color:white;padding:12px;border-radius:10px;font-size:15px;z-index:99999;pointer-events:none';
+        document.body.appendChild(notice);
+      }
+      notice.textContent = messages[lang === 'vn' ? 'vi' : lang] || messages.ko;
+      clearTimeout(notice.dismissTimer);
+      notice.dismissTimer = setTimeout(() => notice.remove(), 3200);
+    }
+  }
+  for (const eventName of ['copy','cut','paste','drop','dragstart','beforeinput']) {
+    document.addEventListener(eventName, protectAnswer, true);
+  }
   function inQuestion(node) {
     const el = node instanceof Element ? node : node?.parentElement;
     return !!el && !el.closest(editable) && !!el.closest(zone);
