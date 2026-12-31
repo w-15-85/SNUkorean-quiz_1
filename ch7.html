@@ -311,6 +311,12 @@ th{background:#edf3f9}
   }
 })();
 </script>
+<style>
+.lesson-switch{display:inline-block;padding:12px 18px;margin:4px auto;background:#176a4b;color:white;border-radius:12px;font-weight:700;line-height:1.45;text-decoration:none;max-width:100%;overflow-wrap:anywhere}
+.lesson-switch:hover{background:#12543b}
+.lesson-switch:focus-visible{outline:3px solid #2358ae;outline-offset:3px}
+@media print{.lesson-switch{display:none}}
+</style>
 </head>
 <body>
 
@@ -352,6 +358,7 @@ const LANGS=["ko","en","vi","mn","zh"];
 const PASS=70;
 
 const L={
+  vocabGame:["7과 어휘 미니게임","Lesson 7 vocabulary games","Trò chơi từ vựng bài 7","7-р хичээлийн үгийн тоглоом","第7课词汇小游戏"],
   map:["미션 목록","Missions","Danh sách nhiệm vụ","Даалгаврын жагсаалт","任务列表"],
   start:["시작하기","Start","Bắt đầu","Эхлэх","开始"],
   resume:["이어 풀기","Resume","Tiếp tục","Үргэлжлүүлэх","继续答题"],
@@ -1514,6 +1521,7 @@ function renderMap(){
       <h1>날씨가 어떻습니까?</h1>
       <p>How is the weather?</p>
       <p>7 MISSIONS · 55 QUESTIONS</p>
+      <a class="lesson-switch" href="ch7-game.html?lang=${encodeURIComponent(state.lang)}">🎮 ${esc(tr("vocabGame"))} →</a>
     </section>
 
     <section class="card">
