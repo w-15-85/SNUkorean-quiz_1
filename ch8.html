@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서울대 한국어 1A - 8과 영화 볼까요?</title>
 <style>
@@ -251,6 +252,34 @@ th{background:#edf3f9}
   .card{box-shadow:none;break-inside:avoid}
 }
 </style>
+
+<style id="quiz-copy-guard">
+.stem,.passage,.chat,.options,.choices,.answer-area,.tile,.scene,.calendar,.menu-board,.picture,.feedback {
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+:is(.stem,.passage,.chat,.options,.choices,.answer-area,.tile,.scene,.calendar,.menu-board,.picture,.feedback) :is(input,textarea,select,[contenteditable="true"]) {
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+}
+</style>
+<script>
+(() => {
+  const zone = '.stem,.passage,.chat,.options,.choices,.answer-area,.tile,.scene,.calendar,.menu-board,.picture,.feedback';
+  const editable = 'input,textarea,select,[contenteditable="true"]';
+  function inQuestion(node) {
+    const el = node instanceof Element ? node : node?.parentElement;
+    return !!el && !el.closest(editable) && !!el.closest(zone);
+  }
+  for (const type of ['contextmenu','selectstart','copy','dragstart']) {
+    document.addEventListener(type, event => {
+      if (event.target.closest?.(editable)) return;
+      if (inQuestion(event.target) ||
+          (type === 'copy' && inQuestion(window.getSelection()?.anchorNode))) {
+        event.preventDefault();
+      }
+    }, true);
+  }
+})();
+</script>
 </head>
 <body>
 

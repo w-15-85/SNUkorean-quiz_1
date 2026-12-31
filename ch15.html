@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" translate="no">
+<html lang="ko" translate="no" class="notranslate">
 <head>
     <meta charset="UTF-8">
     <meta name="google" content="notranslate">
@@ -46,6 +46,34 @@
         .report-table th { background: #f8f9fa; }
         .total-score { font-size: 1.5em; color: #2c3e50; font-weight: bold; margin-top: 20px; }
     </style>
+
+<style id="quiz-copy-guard">
+.question-item,.ox-question,.chat-container,.puzzle-board,.word-bank {
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+:is(.question-item,.ox-question,.chat-container,.puzzle-board,.word-bank) :is(input,textarea,select,[contenteditable="true"]) {
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+}
+</style>
+<script>
+(() => {
+  const zone = '.question-item,.ox-question,.chat-container,.puzzle-board,.word-bank';
+  const editable = 'input,textarea,select,[contenteditable="true"]';
+  function inQuestion(node) {
+    const el = node instanceof Element ? node : node?.parentElement;
+    return !!el && !el.closest(editable) && !!el.closest(zone);
+  }
+  for (const type of ['contextmenu','selectstart','copy','dragstart']) {
+    document.addEventListener(type, event => {
+      if (event.target.closest?.(editable)) return;
+      if (inQuestion(event.target) ||
+          (type === 'copy' && inQuestion(window.getSelection()?.anchorNode))) {
+        event.preventDefault();
+      }
+    }, true);
+  }
+})();
+</script>
 </head>
 <body>
 

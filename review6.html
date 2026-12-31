@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko" translate="no">
+<html lang="ko" translate="no" class="notranslate">
 <head>
     <meta charset="UTF-8">
     <meta name="google" content="notranslate">
@@ -52,6 +52,34 @@
         .total-score { font-size: 1.5em; color: #e74c3c; margin-top: 20px; font-weight: bold; }
         .capture-guide { margin-top: 30px; font-size: 1em; color: #7f8c8d; background: #ecf0f1; padding: 10px; border-radius: 5px; }
     </style>
+
+<style id="quiz-copy-guard">
+.question-item {
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+:is(.question-item) :is(input,textarea,select,[contenteditable="true"]) {
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+}
+</style>
+<script>
+(() => {
+  const zone = '.question-item';
+  const editable = 'input,textarea,select,[contenteditable="true"]';
+  function inQuestion(node) {
+    const el = node instanceof Element ? node : node?.parentElement;
+    return !!el && !el.closest(editable) && !!el.closest(zone);
+  }
+  for (const type of ['contextmenu','selectstart','copy','dragstart']) {
+    document.addEventListener(type, event => {
+      if (event.target.closest?.(editable)) return;
+      if (inQuestion(event.target) ||
+          (type === 'copy' && inQuestion(window.getSelection()?.anchorNode))) {
+        event.preventDefault();
+      }
+    }, true);
+  }
+})();
+</script>
 </head>
 <body>
 

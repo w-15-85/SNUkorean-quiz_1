@@ -1,8 +1,9 @@
 
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="ko" translate="no" class="notranslate">
 <head>
 <meta charset="UTF-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>6과 어휘 게임 - KOREAN QUEST</title>
 
@@ -309,6 +310,34 @@ h3{margin:5px 0}
 }
 </style>
 
+
+<style id="quiz-copy-guard">
+.question,.choices,.picture,.tile-area,.tile,.basket-items,.feedback {
+  -webkit-user-select:none; user-select:none; -webkit-touch-callout:none;
+}
+:is(.question,.choices,.picture,.tile-area,.tile,.basket-items,.feedback) :is(input,textarea,select,[contenteditable="true"]) {
+  -webkit-user-select:text; user-select:text; -webkit-touch-callout:default;
+}
+</style>
+<script>
+(() => {
+  const zone = '.question,.choices,.picture,.tile-area,.tile,.basket-items,.feedback';
+  const editable = 'input,textarea,select,[contenteditable="true"]';
+  function inQuestion(node) {
+    const el = node instanceof Element ? node : node?.parentElement;
+    return !!el && !el.closest(editable) && !!el.closest(zone);
+  }
+  for (const type of ['contextmenu','selectstart','copy','dragstart']) {
+    document.addEventListener(type, event => {
+      if (event.target.closest?.(editable)) return;
+      if (inQuestion(event.target) ||
+          (type === 'copy' && inQuestion(window.getSelection()?.anchorNode))) {
+        event.preventDefault();
+      }
+    }, true);
+  }
+})();
+</script>
 </head>
 
 <body>
